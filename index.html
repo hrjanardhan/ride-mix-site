@@ -18,15 +18,17 @@
 @media print{body{background:white;font-size:11px}.shell{padding:0;max-width:none}.top .actions,.sidebar,.offline,.footer,#research,#pre-editor,.no-print{display:none!important}.layout{display:block}.intro{margin-bottom:12px}h1{font-size:28px}.card{box-shadow:none;break-inside:avoid;padding:14px;margin-bottom:12px}.hero{background:white!important;color:var(--ink);border:1px solid var(--line)}.hero .help,.hero .eyebrow,.hero-note,.vessel small{color:var(--muted)}.vessel{border:1px solid var(--line);background:white;color:var(--ink)}.vessel svg{color:var(--accent)}.stats{grid-template-columns:repeat(4,1fr)}.columns{grid-template-columns:1fr 1fr}.stat{padding:10px}.stat .value{font-size:23px}details:not([open]){display:none}#sip-card{display:none}.notice{background:white}#pre-plan{display:block!important}}
 @media print{:root{color-scheme:light;--paper:white;--card:white;--ink:#292721;--muted:#6d665b;--line:#ded8cd;--accent:#805719;--soft:#f3eee5;--water:#356876;--red:#a83527}.hero,.hero .vessel,.ingredient,.mix-instruction,.notice,.notice.error,.stat,.card{background:white!important;color:var(--ink);box-shadow:none}.batch-equivalents{color:var(--ink)}#sip-card:not([hidden]){display:block!important}}
 #practical[aria-checked=false]{background:var(--card);color:var(--ink);border-color:var(--line)}.adjustment-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}.adjustment-values strong{font-size:20px}.pattern-instruction{font-size:15px}.auto-tag{font-size:11px;color:var(--accent)}@media(max-width:480px){.adjustment-values{grid-template-columns:1fr}}
+.optimization-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.optimization-grid strong{display:block;font-size:23px;letter-spacing:-.5px}.optimization-grid small{color:var(--muted);font-size:11px}.recovery{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.recovery p{font-size:12px}.duration-report{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}@media(max-width:480px){.optimization-grid{grid-template-columns:1fr;gap:8px}.optimization-grid strong{font-size:21px}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true">↗</div><div><div class="brand-name">RIDE MIX</div><div class="eyebrow">Your long-ride fuel desk</div></div></div><div class="actions"><button class="btn primary" id="practical" data-setting role="switch" aria-checked="true" aria-describedby="practical-help">Practical sips: ON</button><button class="btn" id="reset">Reset defaults</button><button class="btn" id="export" disabled>Download plan</button><button class="btn primary" id="print">Print plan</button></div></header>
-<div class="intro"><div><div class="eyebrow">Measure. Mix. Ride.</div><h1>A plan for every bottle.</h1><p class="muted">Balance fuel, electrolytes, and plain water. Carry the fewest extra flasks that satisfy your settings.</p></div><div class="offline"><span class="dot"></span>Works offline · metric throughout</div></div>
+<div class="intro"><div><div class="eyebrow">Measure. Mix. Ride.</div><h1>A plan for every bottle.</h1><p class="muted">Balance fuel, electrolytes, and plain water. Choose what matters most while respecting your settings.</p></div><div class="offline"><span class="dot"></span>Works offline · metric throughout</div></div>
 <div class="layout">
 <aside class="sidebar" aria-label="Plan settings">
 <section class="card"><div class="section-head"><h2>Your ride</h2><span class="chip">Editable defaults</span></div><div class="fields">
+<div class="field full"><label for="optimization">Optimize for</label><select id="optimization" data-setting aria-describedby="optimization-help"><option value="fewest">Fewest flasks</option><option value="lightest">Lightest load</option><option value="dilute">Lower concentration</option><option value="simple">Simplest sip plan</option><option value="longest">Longest duration</option><option value="easy">Easiest handling</option></select><small id="optimization-help"></small></div>
 <div class="field full"><label for="profile">Bike profile</label><select id="profile" data-setting><option value="road">Road · two bottles + optional flasks</option><option value="mtb">MTB · water pack + fuel flasks</option></select></div>
 <div class="field"><label for="hours">Ride duration</label><div class="input-unit"><input id="hours" data-setting type="number" min="0.25" max="24" step="0.25"><span class="unit">hours</span></div></div>
 <div class="field"><label for="carbs">Carb target</label><div class="input-unit"><input id="carbs" data-setting type="number" min="0" max="300" step="1"><span class="unit">g/h</span></div></div>
@@ -35,7 +37,7 @@
 <div class="field"><label for="sip">One sip measures</label><div class="input-unit"><input id="sip" data-setting type="number" min="5" max="100" step="1"><span class="unit">mL</span></div></div>
 <div class="field full"><label for="interval">Drink every</label><div class="input-unit"><input id="interval" data-setting type="number" min="5" max="60" step="1" list="interval-options"><span class="unit">min</span></div><datalist id="interval-options"><option value="15"><option value="20"><option value="30"></datalist><small>Default 15 minutes. Enter 20 for a slower rhythm. Amounts are shown as multiples of your sip.</small></div>
 <div class="field full"><label for="refill">Longest time between water refills</label><div class="input-unit"><input id="refill" data-setting type="number" min="0.25" max="24" step="0.25"><span class="unit">hours</span></div><small>Default 3 hours, your approximately 72 km worst-case gap.</small></div>
-</div><p class="help" id="sodium-hint"></p></section>
+</div><p class="help" id="sodium-hint"></p><details><summary>Weight estimates &amp; water filling</summary><p class="help">Illustrative starting values: replace these with measured gear weights and drink density. Mass includes this drink system: containers, fluid, later powder, and retained packet bags. Optional foods and other riding gear are excluded.</p><div class="fields"><div class="field full road-field"><label for="waterFill">Plain-water bottle at each refill</label><select id="waterFill" data-setting><option value="full">Keep the bottle full · default</option><option value="needed">Allow partial fills to the next stop</option></select><small>The bottle is always carried. Partial fills require this explicit choice.</small></div><div class="field"><label for="waterBottleMass">Empty water bottle</label><div class="input-unit"><input id="waterBottleMass" data-setting type="number" min="0" max="5000" step="1"><span class="unit">g</span></div></div><div class="field"><label for="fuelBottleMass">Empty fuel bottle</label><div class="input-unit"><input id="fuelBottleMass" data-setting type="number" min="0" max="5000" step="1"><span class="unit">g</span></div></div><div class="field"><label for="packMass">Empty hydration pack</label><div class="input-unit"><input id="packMass" data-setting type="number" min="0" max="5000" step="1"><span class="unit">g</span></div></div><div class="field"><label for="packetMass">Each empty powder bag</label><div class="input-unit"><input id="packetMass" data-setting type="number" min="0" max="5000" step="1"><span class="unit">g</span></div></div><div class="field"><label for="flask250Mass">Empty 250 mL flask</label><div class="input-unit"><input id="flask250Mass" data-setting type="number" min="0" max="5000" step="1"><span class="unit">g</span></div></div><div class="field"><label for="flask150Mass">Empty 150 mL flask</label><div class="input-unit"><input id="flask150Mass" data-setting type="number" min="0" max="5000" step="1"><span class="unit">g</span></div></div><div class="field full"><label for="mixDensity">Estimated mixed-drink density</label><div class="input-unit"><input id="mixDensity" data-setting type="number" min="0.5" max="3" step="0.01"><span class="unit">g/mL</span></div><small>Starting estimate 1.10 g/mL. Weigh a measured volume of finished mix to replace it. Mass results are estimates, not water-only mixing volumes.</small></div></div></details></section>
 <section class="card"><div class="section-head"><h2>The mix</h2><span class="chip">Sugar + malto</span></div><div class="fields">
 <div class="field full"><small id="practical-help">Practical sips automatically adjusts concentration for whole-sip instructions. Turn the toolbar switch OFF to use the configured volume plan.</small></div>
 <div class="field full" id="practical-limits"><details><summary>Practical fluid rounding limits</summary><div class="fields"><div class="field"><label for="fluidMin">Allowed minimum</label><div class="input-unit"><input id="fluidMin" data-setting type="number" min="50" max="2000" step="0.1"><span class="unit">mL/h</span></div></div><div class="field"><label for="fluidMax">Allowed maximum</label><div class="input-unit"><input id="fluidMax" data-setting type="number" min="50" max="2000" step="0.1"><span class="unit">mL/h</span></div></div><div class="field full"><label for="fluidTolerance">Maximum change from requested fluid</label><div class="input-unit"><input id="fluidTolerance" data-setting type="number" min="0" max="25" step="0.5"><span class="unit">%</span></div><small>Default ±5%. The planned rate must also stay within your allowed minimum and maximum.</small></div></div></details></div>
@@ -54,6 +56,7 @@
 <div class="notice" id="practical-notice" role="note"><strong>Automatic concentration adjustment is enabled.</strong><p>Practical mode adjusts the mix for whole-sip portions. Your selected gel provides the maximum concentration. Fluid intake may also be rounded within your limits; review the requested and planned values below.</p></div>
 <div id="messages"></div>
 <div class="stats" id="stats"></div>
+<section class="card" id="optimization-card" hidden><div class="section-head"><h2 id="optimization-title">Optimization result</h2><span class="chip">Targets respected</span></div><div id="optimization-result"></div></section>
 <section class="card" id="plan-adjustments" hidden><div class="section-head"><h2>Practical adjustments</h2><span class="chip">Requested → planned</span></div><div id="adjustment-values"></div></section>
 <section class="card hero" id="packing-card"><div class="section-head"><div><div class="eyebrow">Pack for the ride</div><h2 id="packing-title">Your container plan</h2></div><span class="chip" id="flask-chip"></span></div><div class="packing" id="packing"></div><div class="hero-note" id="packing-note"></div></section>
 <section class="card" id="gel-equivalents-card"><div class="section-head"><h2>Your mix, in gels</h2><span class="chip">Carbohydrate equivalent</span></div><p class="help" id="gel-equivalents-note"></p><div class="table-wrap"><table class="data"><thead><tr><th>Gel</th><th>Carbs / gel</th><th>Whole mix</th><th>Per hour</th></tr></thead><tbody id="gel-equivalents"></tbody></table></div><p class="help">Fractional gel counts compare carbohydrate delivery only. The mix has its own sodium target and ingredient ratio.</p></section>
@@ -99,6 +102,15 @@ const presets={
 const defaults={profile:'road',hours:4,carbs:60,fluid:16*29.5735295625,sodium:500/(32*29.5735295625/1000),sip:30,interval:15,practical:true,fluidMin:8*29.5735295625,fluidMax:24*29.5735295625,fluidTolerance:5,refill:3,preset:'sis-go',concentrationMode:'match',referenceVolume:0,ceiling:22/60*100,ratio:2,sodiumPerGram:235,mode:'premix',sugarPct:100,maltoPct:100,precision:0.1,waterBottle:750,fuelBottle:750,pack:3000,flask250:2,flask150:2,reserve:0,foods:[{name:'Banana',qty:0,carbs:0},{name:'Cookie',qty:0,carbs:0},{name:'Croissant',qty:0,carbs:0},{name:'Date',qty:0,carbs:0},{name:'Gel',qty:0,carbs:0}],pre:[]};
 const limits={hours:[.25,24,'Ride duration'],carbs:[0,300,'Carb target'],fluid:[50,2000,'Fluid target'],sodium:[0,5000,'Sodium concentration'],sip:[5,100,'Sip volume'],refill:[.25,24,'Refill interval'],ceiling:[1,100,'Mix concentration ceiling'],ratio:[1,10,'Glucose:fructose ratio'],sodiumPerGram:[1,1000,'Sodium per gram of citrate'],sugarPct:[1,100,'Sugar carbohydrate percentage'],maltoPct:[1,100,'Maltodextrin carbohydrate percentage'],waterBottle:[100,2000,'Plain-water bottle'],fuelBottle:[100,2000,'Fuel bottle'],pack:[250,10000,'Pack capacity'],flask250:[0,8,'250 mL flask count'],flask150:[0,8,'150 mL flask count'],reserve:[0,10000,'Water reserve']};
 const round=(n,p)=>Math.round((n+Number.EPSILON)/p)*p;
+const optimizationPresets={
+ fewest:{name:'Fewest flasks',help:'Minimize extra flasks, then their capacity, then pattern complexity.'},
+ lightest:{name:'Lightest load',help:'Minimize estimated peak carried mass, then departure and average mass.'},
+ dilute:{name:'Lower concentration',help:'Minimize the strongest batch concentration, then concentration differences between batches.'},
+ simple:{name:'Simplest sip plan',help:'Prefer the shortest repeating whole-sip pattern, then consistent batch concentration.'},
+ longest:{name:'Longest duration',help:'Show the longest supported duration separately from your requested ride, without changing it.'},
+ easy:{name:'Easiest handling',help:'Avoid extra fuel flasks first, then extra water flasks and complicated patterns. Your bike profile stays fixed.'}
+};
+Object.assign(defaults,{optimization:'fewest',waterFill:'full',waterBottleMass:80,fuelBottleMass:80,packMass:300,flask250Mass:25,flask150Mass:20,packetMass:5,mixDensity:1.1});
 const clean=()=>JSON.parse(JSON.stringify(defaults));
 function gelEquivalents(carbs){return Number.isFinite(carbs)&&carbs>=0?Object.entries(presets).map(([id,p])=>({id,name:p.name,carbs:p.carbs,count:carbs/p.carbs})):[];}
 function reference(c){
@@ -111,6 +123,11 @@ function reference(c){
 }
 function validate(c){
  const errors=[];
+ if(!optimizationPresets[c.optimization])errors.push({field:'optimization',message:'Choose an optimization preset.'});
+ if(!['full','needed'].includes(c.waterFill))errors.push({field:'waterFill',message:'Choose whether to keep the plain-water bottle full or allow partial fills.'});
+ for(const field of ['waterBottleMass','fuelBottleMass','packMass','flask250Mass','flask150Mass','packetMass'])if(!Number.isFinite(c[field])||c[field]<0||c[field]>5000)errors.push({field,message:'Empty gear and packet weights must be between 0 and 5000 g.'});
+ if(!Number.isFinite(c.mixDensity)||c.mixDensity<.5||c.mixDensity>3)errors.push({field:'mixDensity',message:'Mixed-drink density must be between 0.5 and 3 g/mL.'});
+ if(c.optimization==='simple'&&!c.practical)errors.push({field:'practical',message:'Simplest sip plan requires Practical sips ON. Turn it ON or choose another optimization preset; volume mode provides mL targets.'});
  if(!Number.isFinite(c.interval)||c.interval<5||c.interval>60)errors.push({field:'interval',message:'The drinking interval must be between 5 and 60 minutes.'});
  if(typeof c.practical!=='boolean')errors.push({field:'practical',message:'Choose Practical sips ON or OFF.'});
  if(c.practical){
@@ -194,6 +211,43 @@ function countCandidates(min,max,ideal,windows,seeds=[]){
  for(let p=1;p<=8;p++){const center=ideal*p/windows;for(let d=-2;d<=4;d++)values.add(Math.round(Math.round(center+d)*windows/p));}
  return [...values].filter(n=>Number.isInteger(n)&&n>=min&&n<=max).sort((a,b)=>a-b);
 }
+function compareScores(a,b){for(let i=0;i<a.length;i++)if(Math.abs(a[i]-b[i])>EPS)return a[i]-b[i];return 0;}
+function emptyMass(c,o){return (c.profile==='road'?c.waterBottleMass+c.fuelBottleMass:c.packMass)+(o.a+o.waterA)*c.flask250Mass+(o.b+o.waterB)*c.flask150Mass;}
+function loadWater(c,capacity,needed){
+ const base=c.profile==='road'&&c.waterFill==='full'?c.waterBottle:0;
+ return Math.min(capacity,base+Math.ceil((Math.max(0,needed-base)-EPS)/c.sip)*c.sip);
+}
+function massBreakdown(c,o,batches,phases,phaseFuel,phaseWater,includeTrace=true){
+ const empty=emptyMass(c,o),bags=c.mode==='powder'?(batches.length-1)*c.packetMass:0;
+ const trace=[];let consumedFuel=0,previousLoad=0,average=0,departure=0,peak=0,remainingDry=batches.reduce((s,b)=>s+b.sugar+b.malto+b.citrate,0);
+ for(let i=0;i<phases.length;i++){
+  const remaining=i?Math.max(0,previousLoad-phaseWater[i-1]):0;
+  const water=Math.max(remaining,loadWater(c,o.waterCap,phaseWater[i]+c.reserve));
+  const mixed=c.mode==='premix'?Math.max(0,batches[0].volume-consumedFuel):batches[i].volume;
+  if(c.mode==='powder')remainingDry-=batches[i].sugar+batches[i].malto+batches[i].citrate;
+  const dry=c.mode==='powder'?Math.max(0,remainingDry):0;
+  const start=empty+bags+mixed*c.mixDensity+dry+water,end=start-phaseFuel[i]*c.mixDensity-phaseWater[i];
+  if(includeTrace)trace.push({time:phases[i].start,hours:phases[i].hours,start,end,water,mixed,dry});
+  if(i===0)departure=start;peak=Math.max(peak,start);
+  average+=(start+end)/2*phases[i].hours;c.mode==='premix'&&(consumedFuel+=phaseFuel[i]);previousLoad=water;
+ }
+ return {departure,peak,average:average/c.hours,empty,bags,trace};
+}
+function batchConcentration(batches){
+ const concentrations=batches.map(b=>b.volume>EPS?b.actualCarbs/b.volume*100:0);
+ return {max:Math.max(...concentrations),spread:Math.max(...concentrations)-Math.min(...concentrations)};
+}
+function rankPlan(c,o,batches,phases,phaseFuel,phaseWater,period,fluid,fuel){
+ const difference=Math.abs(fluid-c.fluid),tail=[o.flasks,o.extraVolume,period,difference,fuel];
+ if(c.optimization==='lightest'){const m=massBreakdown(c,o,batches,phases,phaseFuel,phaseWater,false);return [m.peak,m.departure,m.average,...tail];}
+ const strength=c.optimization==='fewest'||c.optimization==='longest'?null:batchConcentration(batches);
+ switch(c.optimization){
+  case 'dilute':return [strength.max,strength.spread,...tail];
+  case 'simple':return [period,strength.spread,o.flasks,o.extraVolume,difference,fuel];
+  case 'easy':return [o.a+o.b,o.waterA+o.waterB,period,strength.spread,...tail];
+  default:return tail;
+ }
+}
 function wholePortions(c,windows,total,fuel){
  const portions=[];let consumed=0,fueled=0;
  for(const w of windows){
@@ -219,31 +273,43 @@ function solvePractical(c){
  const minFuel=rawBatches.reduce((s,b)=>s+Math.max(Math.ceil(b.actualCarbs/(c.ceiling/100*c.sip)-EPS),c.sodium>0?1:0),0);
  const fail=message=>({ok:false,invalid:false,c,requested,practical:true,foodCarbs,carbRate,errors:[{message}]});
  if(low>high||minTotal>maxTotal)return fail('No whole-sip fluid total fits the requested rate, allowed hydration range, and rounding tolerance. Adjust those limits or switch to the volume plan.');
- if(minFuel>maxTotal||minFuel>Math.floor(maxFuelCapacity/c.sip)*parts.length)return fail('Whole fuel sips cannot meet the carb target within the selected concentration and container capacity. Change the reference/capacity, carry powder at refills, or switch to the volume plan.');
- const totals=countCandidates(minTotal,maxTotal,c.fluid*c.hours/c.sip,windows.length),packingCache=new Map();let best=null;
- const compare=(a,b)=>{for(let i=0;i<a.length;i++){if(Math.abs(a[i]-b[i])>EPS)return a[i]-b[i];}return 0;};
+ if(minFuel>maxTotal||minFuel>Math.floor(maxFuelCapacity/c.sip)*parts.length){const needed=Math.max(...rawBatches.map(b=>b.actualCarbs/(c.ceiling/100)));return fail(`The largest batch needs at least ${Math.ceil(needed)} mL mixed fuel at ${c.ceiling.toFixed(1)} g carbs/100 mL; available fuel capacity is ${maxFuelCapacity} mL. Whole fuel sips must also fit within your fluid limits. Carry powder, add capacity, or explicitly revise the conflicting limits.`);}
+ const totals=countCandidates(minTotal,maxTotal,c.fluid*c.hours/c.sip,windows.length),packingCache=new Map();let best=null,waterConflict=null,massRejected=false;
+ if(c.optimization==='easy')options.sort((a,b)=>a.a+a.b-b.a-b.b||a.waterA+a.waterB-b.waterA-b.waterB||a.flasks-b.flasks||a.extraVolume-b.extraVolume);
  for(const total of totals){
   const maxFuel=Math.min(total,Math.floor(maxFuelCapacity/c.sip)*parts.length);
   const seeds=[...new Set(options.map(o=>total-phases.length*Math.floor(Math.max(0,o.waterCap-c.reserve)/c.sip)))];
+  if(c.optimization==='lightest')seeds.push(rawBatches.reduce((s,b)=>s+Math.ceil((b.sugar+b.malto+b.citrate)/(c.mixDensity*c.sip)-EPS),0));
   for(const fuel of countCandidates(minFuel,maxFuel,minFuel,windows.length,seeds)){
    const portions=wholePortions(c,windows,total,fuel),batchFuel=parts.map(()=>0),phaseWater=phases.map(()=>0),batchFluid=parts.map(()=>0);
    for(let i=0;i<windows.length;i++){const w=windows[i],p=portions[i];batchFuel[w.batch]+=p.fuel;batchFluid[w.batch]+=p.fuel+p.water;phaseWater[w.phase]+=p.water;}
    if(batchFuel.some((n,i)=>n*c.sip+EPS<rawBatches[i].actualCarbs/(c.ceiling/100)||(rawBatches[i].actualCarbs>EPS||c.sodium>0)&&n===0))continue;
    const neededFuel=Math.max(...batchFuel)*c.sip,neededWater=Math.max(...phaseWater)*c.sip+c.reserve,key=neededFuel+'|'+neededWater;
-   if(!packingCache.has(key))packingCache.set(key,options.find(o=>o.capacity+EPS>=neededFuel&&o.waterCap+EPS>=neededWater)||null);
-   const choice=packingCache.get(key);if(!choice)continue;
    const repetition=repeatingPattern(c,windows,portions),fluid=total*c.sip/c.hours;
-   const score=[choice.flasks,choice.extraVolume,repetition.period,Math.abs(fluid-c.fluid),fuel];
-   if(!best||compare(score,best.score)<0)best={score,total,fuel,fluid,portions,batchFuel,batchFluid,phaseWater,choice,repetition};
+   const draft=parts.map((p,i)=>makeBatch({...c,fluid:batchFluid[i]*c.sip/p.hours},p.hours,p.start,batchFuel[i]*c.sip,carbRate));
+   if(c.optimization==='lightest'&&draft.some(b=>b.volume*c.mixDensity+EPS<b.sugar+b.malto+b.citrate)){massRejected=true;continue;}
+   if(!packingCache.has(key)){
+    const compatible=options.filter(o=>o.capacity+EPS>=neededFuel&&o.waterCap+EPS>=neededWater);
+    if(c.optimization==='lightest'){
+     const grouped=new Map(),roundedWater=loadWater(c,Infinity,neededWater);for(const o of compatible){const loadGroup=Math.min(o.waterCap,roundedWater),old=grouped.get(loadGroup);if(!old||compareScores([emptyMass(c,o),o.flasks,o.extraVolume],[emptyMass(c,old),old.flasks,old.extraVolume])<0)grouped.set(loadGroup,o);}packingCache.set(key,[...grouped.values()]);
+    }else packingCache.set(key,compatible.slice(0,1));
+   }
+   const choices=packingCache.get(key);
+   if(!choices.length){const capacity=Math.max(-1,...options.filter(o=>o.capacity+EPS>=neededFuel).map(o=>o.waterCap));if(capacity>=0&&neededWater>capacity+EPS&&(!waterConflict||neededWater-capacity<waterConflict.need-waterConflict.capacity))waterConflict={need:neededWater,capacity};continue;}
+   const phaseFuel=phaseFuelCounts(windows,portions,phases.length,c.sip),waterVolumes=phaseWater.map(n=>n*c.sip);
+   for(const choice of choices){
+    const score=rankPlan(c,choice,draft,phases,phaseFuel,waterVolumes,repetition.period,fluid,fuel);
+    if(!best||compareScores(score,best.score)<0)best={score,total,fuel,fluid,portions,batchFuel,batchFluid,phaseWater,choice,repetition};
+   }
   }
  }
- if(!best)return fail('No practical whole-sip pattern fits the concentration, containers, refill gap, and fluid limits. Change those settings or switch to the volume plan.');
+ if(!best)return fail(waterConflict?`The tested whole-sip plans need at least ${Math.ceil(waterConflict.need)} mL plain-water capacity for a refill phase, including reserve; only ${waterConflict.capacity} mL is available alongside the fuel. Shorten the refill gap, carry powder, or add water capacity.`:massRejected?'No Lightest load plan has a consistent mass estimate with the entered density and capacity: estimated drink mass must cover its dry ingredients. Review density or allow more mixing capacity.':'No practical whole-sip pattern was found within the concentration, containers, refill gap, and fluid limits. Change those settings or switch to the volume plan.');
  const effective={...c,fluid:best.fluid},choice={...best.choice,rate:best.fuel*c.sip/c.hours};
  const batches=parts.map((p,i)=>makeBatch({...effective,fluid:best.batchFluid[i]*c.sip/p.hours},p.hours,p.start,best.batchFuel[i]*c.sip,carbRate));
  const actualCarbs=batches.reduce((s,b)=>s+b.actualCarbs,0),actualSodium=batches.reduce((s,b)=>s+b.actualSodium,0);
  const mixVolume=best.fuel*c.sip,totalFluid=best.total*c.sip,waterVolume=totalFluid-mixVolume,mixRate=mixVolume/c.hours,waterRate=waterVolume/c.hours;
  const baseWater=c.profile==='road'?c.waterBottle:c.pack;
- const waterLoad=(index)=>{const needed=best.phaseWater[index]*c.sip+c.reserve;return c.profile==='road'?Math.min(choice.waterCap,baseWater+Math.ceil((Math.max(0,needed-baseWater)-EPS)/c.sip)*c.sip):Math.min(choice.waterCap,Math.ceil((needed-EPS)/c.sip)*c.sip);};
+ const waterLoad=(index)=>loadWater(c,choice.waterCap,best.phaseWater[index]*c.sip+c.reserve);
  const waterStart=waterLoad(0),stops=[];let previousLoad=waterStart;
  for(let i=1;i<phases.length;i++){const remaining=Math.max(0,previousLoad-best.phaseWater[i-1]*c.sip),fillTo=Math.max(remaining,waterLoad(i));stops.push({time:phases[i].start,fillTo,add:Math.max(0,fillTo-remaining),nextHours:phases[i].hours,nextWaterNeed:best.phaseWater[i]*c.sip,batch:c.mode==='powder'?batches[i]:null});previousLoad=fillTo;}
  const warnings=[],sodiumTarget=c.sodium*totalFluid/1000;
@@ -253,7 +319,7 @@ function solvePractical(c){
  const intervals=buildIntervals(effective,batches,choice.slots,choice.waterSlots,best.portions);
  return {ok:true,c:effective,requested,practical:true,foodCarbs,carbRate,choice,batches,mixRate,waterRate,mixVolume,waterVolume,totalFluid,actualCarbs,actualSodium,sodiumTarget,waterCap:choice.waterCap,waterRequired:Math.max(...best.phaseWater)*c.sip+c.reserve,waterStart,firstWaterNeed:best.phaseWater[0]*c.sip,phaseWater:best.phaseWater.map(n=>n*c.sip),segment:phases[0].hours,stops,warnings,intervals,schedule:intervalEvents(intervals),pattern:best.repetition.pattern,patternPeriod:best.repetition.period,fluidAdjustmentPercent:(best.fluid-c.fluid)/c.fluid*100};
 }
-function solve(input){
+function solvePlan(input){
  const c={...clean(),...input},errors=validate(c);
  if(errors.length)return {ok:false,invalid:true,errors,c};
  c.ceiling=reference(c).concentration;
@@ -267,22 +333,31 @@ function solve(input){
  const skeleton=parts.map(p=>makeBatch(c,p.hours,p.start,0,carbRate));
  const longest=Math.max(...parts.map(p=>p.hours));
  const minFuelRate=Math.max(...skeleton.map(b=>Math.max(b.actualCarbs/b.hours/(c.ceiling/100),b.actualSodium>EPS?Math.min(c.sip,c.fluid):0)));
+ const minMassRate=c.optimization==='lightest'?Math.max(...skeleton.map(b=>(b.sugar+b.malto+b.citrate)/(c.mixDensity*b.hours))):0;
  const match=c.concentrationMode==='match'&&skeleton.some(b=>b.actualCarbs>EPS);
  const candidates=[];
  for(let a=0;a<=c.flask250;a++)for(let b=0;b<=c.flask150;b++){
   const slots=containers(c,a,b),capacity=slots.reduce((s,x)=>s+x.capacity,0);
-  const rate=match?minFuelRate:Math.min(c.fluid,capacity/longest);
+  const defaultRate=match?minFuelRate:Math.min(c.fluid,capacity/longest);
   for(let wa=0;wa<=(c.profile==='road'?c.flask250-a:0);wa++)for(let wb=0;wb<=(c.profile==='road'?c.flask150-b:0);wb++){
    const waterCap=baseWaterCap+wa*250+wb*150,waterSlots=[{name:c.profile==='road'?'Plain-water bottle':'Water pack',capacity:baseWaterCap}];
    for(let i=0;i<wa;i++)waterSlots.push({name:`250 mL water flask ${i+1}`,capacity:250});
    for(let i=0;i<wb;i++)waterSlots.push({name:`150 mL water flask ${i+1}`,capacity:150});
+   const rate=c.optimization==='lightest'&&!match?Math.max(minFuelRate,minMassRate,c.fluid-(waterCap-c.reserve)/segment):defaultRate;
    candidates.push({a,b,waterA:wa,waterB:wb,slots,waterSlots,capacity,waterCap,rate,flasks:a+b+wa+wb,extraVolume:(a+wa)*250+(b+wb)*150,feasible:rate+EPS>=minFuelRate&&rate<=c.fluid+EPS&&rate*longest<=capacity+EPS&&(c.fluid-rate)*segment+c.reserve<=waterCap+EPS});
   }
  }
- const feasible=candidates.filter(x=>x.feasible).sort((a,b)=>a.flasks-b.flasks||a.extraVolume-b.extraVolume||b.rate-a.rate);
+ const massRejected=c.optimization==='lightest'&&candidates.some(o=>o.feasible&&skeleton.some(b=>o.rate*b.hours*c.mixDensity+EPS<b.sugar+b.malto+b.citrate));
+ const feasible=candidates.filter(x=>x.feasible&&(c.optimization!=='lightest'||skeleton.every(b=>x.rate*b.hours*c.mixDensity+EPS>=b.sugar+b.malto+b.citrate))).sort((a,b)=>a.flasks-b.flasks||a.extraVolume-b.extraVolume||b.rate-a.rate);
+ if(c.optimization!=='fewest'&&c.optimization!=='longest'){
+  const phases=practicalWindows(c).phases;
+  for(const o of feasible){const draft=skeleton.map(b=>({...b,volume:o.rate*b.hours}));o.score=rankPlan(c,o,draft,phases,phases.map(p=>o.rate*p.hours),phases.map(p=>(c.fluid-o.rate)*p.hours),0,c.fluid,-o.rate);}
+  feasible.sort((a,b)=>compareScores(a.score,b.score));
+ }
  const maxCapacity=Math.max(...candidates.map(x=>x.capacity));
  if(!feasible.length){
   const messages=[];
+  if(massRejected)messages.push('The entered density gives less estimated drink mass than its dry ingredients. Update density before using Lightest load.');
   if(minFuelRate>c.fluid+EPS)messages.push(`Your concentration ceiling requires at least ${Math.ceil(minFuelRate)} mL of mix/hour, above the ${c.fluid.toFixed(1)} mL/hour total fluid target. Adjust one of those settings.`);
   if(minFuelRate*longest>maxCapacity+EPS)messages.push(`The longest fuel batch needs at least ${Math.ceil(minFuelRate*longest)} mL at this ceiling; your fuel containers hold ${maxCapacity} mL. Add capacity, reduce the fueling requirement, or use powder at refills.`);
   const reaches=candidates.filter(x=>x.rate>=minFuelRate-EPS&&x.rate<=c.fluid&&x.rate*longest<=x.capacity+EPS).map(x=>(x.waterCap-c.reserve)/Math.max(EPS,c.fluid-x.rate));
@@ -295,7 +370,7 @@ function solve(input){
  const batches=parts.map(p=>makeBatch(c,p.hours,p.start,mixRate*p.hours,carbRate));
  const actualCarbs=batches.reduce((s,b)=>s+b.actualCarbs,0),actualSodium=batches.reduce((s,b)=>s+b.actualSodium,0);
  const mixVolume=mixRate*c.hours,waterVolume=waterRate*c.hours,totalFluid=c.fluid*c.hours;
- const waterLoad=(h)=>{const needed=waterRate*h+c.reserve;return c.profile==='road'?Math.min(waterCap,baseWaterCap+Math.ceil((Math.max(0,needed-baseWaterCap)-EPS)/c.sip)*c.sip):Math.min(waterCap,Math.ceil((needed-EPS)/c.sip)*c.sip);};
+ const waterLoad=(h)=>loadWater(c,waterCap,waterRate*h+c.reserve);
  const stops=[];let previousLoad=waterLoad(segment);
  for(let t=segment;t<c.hours-EPS;t+=segment){const next=Math.min(segment,c.hours-t),remaining=Math.max(0,previousLoad-waterRate*segment),fillTo=Math.max(remaining,waterLoad(next));stops.push({time:t,fillTo,add:Math.max(0,fillTo-remaining),nextHours:next,batch:c.mode==='powder'?batches.find(b=>Math.abs(b.start-t)<EPS):null});previousLoad=fillTo;}
  const warnings=[];
@@ -306,7 +381,50 @@ function solve(input){
  const intervals=buildIntervals(c,batches,choice.slots,choice.waterSlots);
  return {ok:true,c,requested:{...c},practical:false,foodCarbs,carbRate,choice,batches,mixRate,waterRate,mixVolume,waterVolume,totalFluid,actualCarbs,actualSodium,sodiumTarget:c.sodium*c.fluid/1000*c.hours,waterCap,waterRequired:waterRate*segment+c.reserve,waterStart:waterLoad(segment),segment,stops,warnings,intervals,schedule:intervalEvents(intervals)};
 }
-root.RideMix={defaults,presets,reference,gelEquivalents,clean,validate,makeBatch,containers,buildIntervals,buildSchedule,solve};
+function phaseFuelCounts(windows,portions,count,sip){const fuel=Array(count).fill(0);for(let i=0;i<windows.length;i++)fuel[windows[i].phase]+=portions[i].fuel*sip;return fuel;}
+function decorate(p){
+ p.requested??={...p.c};
+ if(!p.ok)return p;
+ const phases=practicalWindows(p.c).phases,phaseFuel=Array(phases.length).fill(0),phaseWater=Array(phases.length).fill(0);
+ for(const i of p.intervals){const phase=Math.min(phases.length-1,Math.floor((i.startTime/60+EPS)/p.c.refill));phaseFuel[phase]+=i.fuel.volume;phaseWater[phase]+=i.water.volume;}
+ p.mass=massBreakdown(p.c,p.choice,p.batches,phases,phaseFuel,phaseWater);p.strength=batchConcentration(p.batches);
+ p.complexity=p.practical?p.patternPeriod:0;
+ p.mass.inconsistent=p.batches.some(b=>b.volume*p.c.mixDensity+EPS<b.sugar+b.malto+b.citrate);
+ if(p.mass.inconsistent)p.warnings.push('The entered drink density gives less estimated mass than the dry ingredients. Update density before relying on weight estimates.');
+ if(p.c.optimization==='dilute'&&!p.practical&&p.c.concentrationMode==='match')p.warnings.push('Reference matching fixes concentration. Allow dilution explicitly to let Lower concentration change it.');
+ return p;
+}
+function findDuration(c,current){
+ if(validate(c).length)return null;
+ let upper=24;
+ if(c.mode==='premix'&&c.carbs>EPS){const capacity=(c.profile==='road'?c.fuelBottle:0)+c.flask250*250+c.flask150*150,food=c.foods.reduce((s,x)=>s+x.qty*x.carbs,0);upper=Math.min(24,(capacity*reference(c).concentration/100+food+c.precision)/c.carbs);}
+ const hours=[];for(let h=Math.floor((upper+EPS)*4)/4;h>=.25-EPS;h-=.25)hours.push(h);
+ if(current?.ok)hours.push(c.hours);
+ hours.sort((a,b)=>b-a);
+ for(const h of [...new Set(hours)]){const p=h===c.hours&&current?.ok?{...current}:decorate(solvePlan({...c,hours:h,optimization:'fewest'}));if(p.ok)return {hours:h,limit:24,stepMinutes:15,capped:h===24,plan:p};}
+ return {hours:0,limit:24,stepMinutes:15,capped:false,plan:null};
+}
+function solve(input){
+ const c={...clean(),...input},p=decorate(solvePlan(c));
+ if(p.ok&&c.optimization!=='fewest'){const baseline=decorate(solvePlan({...c,optimization:'fewest'}));if(baseline.ok)p.baseline=baseline;}
+ if(c.optimization==='longest')p.duration=findDuration(c,p);
+ return p;
+}
+function suggestRepairs(c,p){
+ const patches=[];
+ if(c.optimization==='simple'&&!c.practical)patches.push({label:'Turn Practical sips ON',patch:{practical:true},id:'enable-practical'});
+ if(c.practical&&c.optimization!=='simple')patches.push({label:'Switch to volume plan',patch:{practical:false},id:'use-volume'});
+ if(!p.invalid){
+  if(c.mode==='premix')patches.push({label:'Carry powder at refills',patch:{mode:'powder'},id:'try-powder'});
+  if(!c.practical&&c.concentrationMode==='match')patches.push({label:'Allow more dilution',patch:{concentrationMode:'dilute'},id:'try-dilute'});
+  if(c.flask150<8)patches.push({label:'Allow one more 150 mL flask',patch:{flask150:c.flask150+1}});
+  if(c.flask250<8)patches.push({label:'Allow one more 250 mL flask',patch:{flask250:c.flask250+1}});
+  if(c.refill>.25)patches.push({label:'Refill twice as often',patch:{refill:Math.max(.25,c.refill/2)}});
+  if(p.duration?.hours>0&&p.duration.hours<c.hours-EPS)patches.push({label:'Use the supported ride duration',patch:{hours:p.duration.hours}});
+ }
+ return patches.map(x=>({...x,plan:decorate(solvePlan({...c,...x.patch}))})).filter(x=>x.plan.ok);
+}
+root.RideMix={defaults,presets,optimizationPresets,reference,gelEquivalents,clean,validate,makeBatch,containers,buildIntervals,buildSchedule,solve,solvePlan,findDuration,suggestRepairs,emptyMass,massBreakdown};
 })(globalThis);
 </script>
 <script id="ui">
@@ -335,6 +453,7 @@ function stat(label,value,unit,sub){return `<div class="stat"><div class="label"
 function metric(label,value,unit){return `<div class="metric-row"><span>${label}</span><span class="number">${fmt(value)} <span>${unit}</span></span></div>`;}
 function update(){
  const c=read();plan=RideMix.solve(c);persist(c);
+ $('optimization-help').textContent=RideMix.optimizationPresets[c.optimization]?.help??'Choose an optimization preset.';
  renderReference(c);
  $('practical').textContent=`Practical sips: ${c.practical?'ON':'OFF'}`;$('practical').classList.toggle('primary',c.practical);$('practical-notice').hidden=!c.practical;$('practical-limits').hidden=!c.practical;
  $('plan-adjustments').hidden=!c.practical||!plan.ok;
@@ -342,17 +461,36 @@ function update(){
  $('sodium-hint').textContent=Number.isFinite(c.fluid)&&Number.isFinite(c.sodium)?`Requested fluid gives ${fmt(c.fluid*c.sodium/1000)} mg sodium/hour.${plan.ok&&c.practical?` Planned fluid gives ${fmt(plan.c.fluid*c.sodium/1000)} mg/hour.`:''} Plain water is included.`:'';
  document.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
  for(const error of plan.errors??[])if(error.field&&$(error.field))$(error.field).setAttribute('aria-invalid','true');
- $('messages').innerHTML=!plan.ok?`<div class="notice error"><strong>${plan.invalid?'Check the inputs':'This setup cannot meet every constraint'}</strong><ul>${plan.errors.map(e=>`<li>${esc(e.message)}</li>`).join('')}</ul>${c.practical?'<button class="btn no-print" style="margin-top:12px" id="use-volume">Switch to volume plan</button>':''}${!plan.invalid&&c.mode==='premix'?'<button class="btn no-print" style="margin-top:12px" id="try-powder">Try powder at refills</button>':''}${!plan.invalid&&!c.practical&&c.concentrationMode==='match'?'<button class="btn no-print" style="margin-top:12px" id="try-dilute">Allow more dilution</button>':''}</div>`:plan.warnings.length?`<div class="notice"><strong>Measurement notes</strong><ul>${plan.warnings.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:'';
- if($('use-volume'))$('use-volume').onclick=()=>setPractical(false);
- if($('try-powder'))$('try-powder').onclick=()=>{$('mode').value='powder';update();};
- if($('try-dilute'))$('try-dilute').onclick=()=>{$('concentrationMode').value='dilute';update();};
+ plan.repairs=!plan.ok?RideMix.suggestRepairs(c,plan):[];
+ if(plan.ok&&c.optimization==='dilute'&&!c.practical&&c.concentrationMode==='match'){
+  const preview=RideMix.solve({...c,concentrationMode:'dilute'});if(preview.ok)plan.repairs=[{label:'Allow dilution for this preset',patch:{concentrationMode:'dilute'},plan:preview,id:'try-dilute'}];
+ }
+ const repairs=plan.repairs.map((r,i)=>`<div class="recovery"><strong>${esc(r.label)}</strong><p>${describePatch(c,r.patch)}. Preview: ${r.plan.choice.flasks} extra flasks · ${fmt(r.plan.mass.peak,0)} g estimated peak load · ${fmt(r.plan.strength.max)} g carbs/100 mL · ${fmt(r.plan.c.fluid)} mL fluid/h.</p><button class="btn no-print" ${r.id?`id="${r.id}"`:''} data-repair="${i}">Apply this change</button></div>`).join('');
+ $('messages').innerHTML=!plan.ok?`<div class="notice error"><strong>${plan.invalid?'Check the inputs':'No feasible plan found'}</strong><ul>${plan.errors.map(e=>`<li>${esc(e.message)}</li>`).join('')}</ul>${repairs||'<p>Review the indicated limits. No ingredient recipe or consumption plan is shown until the setup is feasible.</p>'}</div>`:(plan.warnings.length||repairs)?`<div class="notice"><strong>Planning notes</strong><ul>${plan.warnings.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${repairs}</div>`:'';
+ document.querySelectorAll('[data-repair]').forEach(button=>button.onclick=()=>applyChange(plan.repairs[Number(button.dataset.repair)].patch));
  $('export').disabled=!plan.ok;
  for(const id of ['packing-card','metrics','recipe-card','water-card','sip-card'])$(id).hidden=!plan.ok;
  $('stats').innerHTML=stat('Ride duration',fmt(c.hours),'h',c.profile==='mtb'?'MTB · water pack':'Road · two bottles')+stat('Ride carb target',fmt(c.carbs*c.hours),'g',`${fmt(c.carbs)} g/hour including entered food`)+stat('Sodium target',fmt(plan.ok?plan.sodiumTarget:c.sodium*c.fluid*c.hours/1000,0),'mg',`${fmt(c.sodium)} mg/L total fluid`)+stat(plan.ok&&c.practical?'Total fluid planned':'Total fluid target',fmt((plan.ok?plan.totalFluid:c.fluid*c.hours)/1000,2),'L',`${fmt(plan.ok?plan.c.fluid:c.fluid)} mL/hour${plan.ok&&c.practical?' planned':' · mix + water'}`);
  $('concentration-bars').innerHTML=bar('SiS GO Isotonic',22/60*100,'')+bar(c.preset==='custom'?'Configured concentration':'Selected gel',c.ceiling,'chosen')+(plan.ok&&plan.mixVolume>0?bar('Planned drink',plan.actualCarbs/plan.mixVolume*100,'chosen'):'');
- renderPrePlan();renderGelEquivalents(plan,c);
+ renderPrePlan();renderGelEquivalents(plan,c);renderOptimization(plan,c);
  if(!plan.ok){$('status').textContent=plan.invalid?'Some settings need correction.':'No feasible container plan for these settings.';return;}
  renderPlan(plan);$('status').textContent=`Plan ready. ${plan.choice.flasks} extra flasks. ${fmt(plan.actualCarbs)} grams drink carbohydrate.`;
+}
+function applyChange(patch){for(const [key,value] of Object.entries(patch)){if(key==='practical')$('practical').setAttribute('aria-checked',String(value));else if($(key))$(key).value=value;}update();}
+function describePatch(c,patch){
+ const names={practical:'Practical sips',mode:'Fuel carry method',concentrationMode:'Concentration mode',flask150:'Available 150 mL flasks',flask250:'Available 250 mL flasks',refill:'Refill gap (h)',hours:'Ride duration (h)'};
+ const value=(key,v)=>key==='practical'?(v?'ON':'OFF'):key==='mode'?(v==='powder'?'powder at refills':'all premixed'):key==='concentrationMode'?(v==='dilute'?'allow dilution':'match reference'):fmt(v);
+ return Object.entries(patch).map(([key,v])=>`${esc(names[key]??key)}: ${esc(value(key,c[key]))} → ${esc(value(key,v))}`).join('; ');
+}
+function renderOptimization(p,c){
+ $('optimization-card').hidden=!p.ok&&!(p.duration?.hours>0);if($('optimization-card').hidden)return;
+ const goal=RideMix.optimizationPresets[c.optimization];$('optimization-title').textContent=goal?.name??'Optimization result';
+ let text=p.ok?`<div class="optimization-grid"><div><small>Estimated peak drink load</small><strong>${p.mass.inconsistent?'Check density':`${fmt(p.mass.peak,0)} g`}</strong><small>${p.mass.inconsistent?'Enter a measured density':`${fmt(p.mass.departure,0)} g at departure · ${fmt(p.mass.average,0)} g average`}</small></div><div><small>Extra flasks</small><strong>${p.choice.flasks}</strong><small>${p.choice.a+p.choice.b} fuel · ${p.choice.waterA+p.choice.waterB} plain water</small></div><div><small>Repeating sip pattern</small><strong>${p.practical?(p.pattern.length?`${p.patternPeriod} window${p.patternPeriod===1?'':'s'}`:'Variable'):'Volume plan'}</strong><small>${fmt(p.strength.max)} g/100 mL strongest batch · ${fmt(p.strength.spread,2)} g/100 mL variation between batches</small></div></div>`:'';
+ if(p.ok&&p.baseline&&!p.mass.inconsistent&&!p.baseline.mass.inconsistent){const b=p.baseline,d=p.mass.peak-b.mass.peak;text+=`<p class="help" style="margin-top:14px">Compared with Fewest flasks: <strong>${fmt(Math.abs(d),0)} g ${d>0?'more':'less'} estimated peak mass</strong>; ${b.choice.flasks} → ${p.choice.flasks} extra flasks; ${fmt(b.strength.max)} → ${fmt(p.strength.max)} g/100 mL strongest batch; ${b.practical?b.patternPeriod:'volume'} → ${p.practical?p.patternPeriod:'volume'} pattern windows. Equal figures mean the same tradeoff was selected for both priorities.</p>`;}
+ text+=`<p class="help">The preset ranks tested feasible plans. Carb/sodium settings, hydration limits, reference ceiling, bike profile, carry method, and drinking interval stay as entered. Practical fluid rounding is allowed only within its limits. ${c.profile==='road'?c.waterFill==='full'?'The plain-water bottle stays full at departure/refills.':'You explicitly allowed partial plain-water fills.':''}</p>`;
+ if(p.ok&&!p.mass.inconsistent)text+=`<details><summary>Estimated weight through the ride</summary><div class="table-wrap"><table class="data"><thead><tr><th>Start</th><th>Mixed fuel</th><th>Later dry powder</th><th>Plain water</th><th>Carried mass</th></tr></thead><tbody>${p.mass.trace.map(t=>`<tr><td>${time(t.time*60).slice(0,-3)}</td><td>${fmt(t.mixed)} mL</td><td>${fmt(t.dry)} g</td><td>${fmt(t.water)} mL</td><td>${fmt(t.start,0)} g</td></tr>`).join('')}</tbody></table></div><p class="help">Includes ${fmt(p.mass.empty)} g empty containers and ${fmt(p.mass.bags)} g retained powder bags. Mixed fuel uses ${fmt(c.mixDensity,2)} g/mL; plain water uses 1 g/mL. Average mass assumes consumption spread through each refill phase. These are editable estimates, not measured weights.</p></details>`;
+ if(p.duration){const d=p.duration;text+=`<div class="duration-report"><h3>Longest checked duration: ${fmt(d.hours)} h${d.capped?' · search limit reached':''}</h3><p class="help">Requested ride: ${fmt(c.hours)} h. Capacity search checks 15-minute duration steps up to 24 h, plus your exact requested duration. Same targets, carry method, containers, and regular refill availability. Whole-sip rounding can make some shorter durations infeasible; this does not assess physiological tolerance.</p>${d.plan?`<p class="help">At ${fmt(d.hours)} h: ${d.plan.choice.flasks} extra flasks, ${fmt(d.plan.mixVolume)} mL mixed fuel, ${fmt(d.plan.actualCarbs)} g carbs.</p>`:''}${d.hours>0&&Math.abs(d.hours-c.hours)>1e-7?`<button class="btn no-print" id="use-duration">Apply ${fmt(d.hours)} h ride duration</button>`:''}</div>`;}
+ $('optimization-result').innerHTML=text;if($('use-duration'))$('use-duration').onclick=()=>applyChange({hours:p.duration.hours});
 }
 function renderReference(c){
  const p=RideMix.presets[c.preset],custom=c.preset==='custom',mass=p&&!p.volume,ref=RideMix.reference(c);
@@ -420,7 +558,7 @@ $('practical').onclick=()=>setPractical($('practical').getAttribute('aria-checke
 $('schedule-hour').addEventListener('change',renderSchedule);
 $('print').onclick=()=>window.print();
 $('reset').onclick=()=>initialize(RideMix.clean());
-$('export').onclick=()=>{if(!plan?.ok)return;const cell=s=>'"'+String(s).replace(/"/g,'""')+'"';const text='From,Until,Minutes,Fuel mL,Fuel sips,Water mL,Water sips,Carbohydrate g,Sodium mg,Batch,Practical mode,Requested fluid mL per hour,Planned fluid mL per hour,Reference carbs g per 100 mL,Planned carbs g per 100 mL\r\n'+plan.intervals.map(e=>[time(e.startTime),time(e.time),e.minutes.toFixed(3),e.fuel.volume.toFixed(3),plan.practical?e.fuel.sips.toFixed(0):'',e.water.volume.toFixed(3),plan.practical?e.water.sips.toFixed(0):'',e.fuel.carbs.toFixed(4),e.fuel.sodium.toFixed(3),e.batch+1,plan.practical?'ON':'OFF',plan.requested.fluid.toFixed(3),plan.c.fluid.toFixed(3),plan.requested.ceiling.toFixed(4),(plan.mixVolume>0?plan.actualCarbs/plan.mixVolume*100:0).toFixed(4)].map(cell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='ride-mix-intervals.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('export').onclick=()=>{if(!plan?.ok)return;const cell=s=>'"'+String(s).replace(/"/g,'""')+'"';const text='From,Until,Minutes,Fuel mL,Fuel sips,Water mL,Water sips,Carbohydrate g,Sodium mg,Batch,Practical mode,Requested fluid mL per hour,Planned fluid mL per hour,Reference carbs g per 100 mL,Planned carbs g per 100 mL,Optimization preset,Estimated peak mass g,Estimated departure mass g,Estimated average mass g,Strongest batch carbs g per 100 mL,Pattern windows,Longest checked duration h\r\n'+plan.intervals.map(e=>[time(e.startTime),time(e.time),e.minutes.toFixed(3),e.fuel.volume.toFixed(3),plan.practical?e.fuel.sips.toFixed(0):'',e.water.volume.toFixed(3),plan.practical?e.water.sips.toFixed(0):'',e.fuel.carbs.toFixed(4),e.fuel.sodium.toFixed(3),e.batch+1,plan.practical?'ON':'OFF',plan.requested.fluid.toFixed(3),plan.c.fluid.toFixed(3),plan.requested.ceiling.toFixed(4),(plan.mixVolume>0?plan.actualCarbs/plan.mixVolume*100:0).toFixed(4),plan.c.optimization,(plan.mass.inconsistent?'':plan.mass.peak.toFixed(3)),(plan.mass.inconsistent?'':plan.mass.departure.toFixed(3)),(plan.mass.inconsistent?'':plan.mass.average.toFixed(3)),plan.strength.max.toFixed(4),plan.practical?plan.patternPeriod:'',plan.duration?.hours??''].map(cell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='ride-mix-intervals.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('add-pre').onclick=()=>{if(pre.length>=12)return;pre.push({minutes:'',carbs:'',sodium:'',note:''});renderPreEditor();update();};
 $('pre-rows').addEventListener('input',event=>{const el=event.target;if(el.dataset.pre){pre[Number(el.closest('[data-row]').dataset.row)][el.dataset.pre]=el.value;update();}});
 $('pre-rows').addEventListener('click',event=>{const button=event.target.closest('[data-remove]');if(button){pre.splice(Number(button.dataset.remove),1);renderPreEditor();update();}});

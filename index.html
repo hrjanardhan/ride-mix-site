@@ -570,5 +570,285 @@ $('pre-rows').addEventListener('click',event=>{const button=event.target.closest
 let saved={};try{const raw=localStorage.getItem(STORAGE);if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))saved=parsed;}}catch{storageAvailable=false;}
 initialize(saved);
 </script>
-</body>
+<!-- ride-profiles:start -->
+<style>
+.ride-profiles{padding-top:0}.ride-profiles .rp-intro{margin-bottom:22px}.ride-profiles .rp-title{font-size:25px;margin-bottom:8px}.ride-profiles .rp-meta{color:var(--muted);font-size:12px;margin:8px 0 16px}.ride-profiles .rp-scenarios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}.ride-profiles .rp-scenario{min-width:0;border:1px solid var(--line);border-radius:11px;padding:16px}.ride-profiles .rp-table{min-width:360px}.ride-profiles .rp-details{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}.ride-profiles .rp-details[open] summary{margin-bottom:14px}.ride-profiles .rp-details li{margin:8px 0}.ride-profiles .rp-sources{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;margin-top:16px}.ride-profiles .rp-recommendation{border-left:3px solid var(--accent);padding-left:14px}.ride-profiles .rp-common{margin-top:16px}.ride-profiles .rp-common p{font-size:13px}.ride-profiles .rp-card{scroll-margin-top:16px}.ride-profiles .rp-card header{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}@media(max-width:740px){.ride-profiles .rp-scenarios{grid-template-columns:1fr;gap:12px}}@media print{.ride-profiles .rp-card{break-inside:auto}.ride-profiles .rp-scenario{break-inside:avoid}.ride-profiles .rp-details[open]{break-inside:auto}.ride-profiles .rp-table{min-width:0}.ride-profiles .rp-sources{display:none}}
+</style>
+<style>
+.ride-profiles .rp-selector{max-width:420px;margin:0 0 22px}.ride-profiles .rp-selector label{display:block;font-size:13px;font-weight:650;margin-bottom:7px}.ride-profiles .rp-selector select{width:100%;padding:10px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px}@media print{.ride-profiles .rp-selector{display:none}}
+</style>
+<section id="ride-profiles" class="shell ride-profiles" aria-labelledby="ride-profiles-title">
+  <div class="rp-intro"><div class="eyebrow">Course-specific fuel plans</div><h2 id="ride-profiles-title" class="rp-title">Ride profiles &amp; recommendations</h2><p class="muted">Fixed race cards for bottles and flasks. These examples have their own assumptions; changing the calculator above does not change them.</p></div>
+  <div class="rp-selector"><label for="ride-profile-select">Choose a ride</label><select id="ride-profile-select" aria-controls="ride-profiles-list"></select></div>
+  <div id="ride-profiles-list"></div>
+</section>
+<script type="application/json" id="ride-profiles-data">
+{
+  "schemaVersion": 1,
+  "checkedDate": "December 12, 2026",
+  "common": {
+    "assumptions": "Six-hour planning ceiling; 60 g carbohydrate/hour; no pack; two 750 mL bottles; available 250 mL and 150 mL flasks. These fixed examples do not follow the calculator settings above.",
+    "fuel": "Carry 390 g carbohydrate: 360 g for six hours plus a 30 g reserve. Premix to 1,170 mL at 33.3 g/100 mL: 750 mL in the fuel bottle, 250 mL in one flask and 170 mL in another.",
+    "recipe": "For a 2:1 glucose:fructose recipe: 260 g table sugar + 130 g maltodextrin, plus your practiced sodium amount. Dissolve, then top up to 1,170 mL final volume.",
+    "delivery": "Drink 45 mL fuel per 15-minute window. Use the 250 mL fuel flask first, then the 170 mL flask, then the bottle. The flasks empty at about 1:23 and 2:20 and can then hold plain water.",
+    "reserve": "Water fills include at least 15 minutes of plain-water reserve; fuel includes 30 minutes. The smaller water reserve limits the complete system. Arrival times are terrain estimates, not predictions.",
+    "practice": "Use only a personally rehearsed concentration and fluid rate. These are inventory examples, not assessed hydration needs. If you need more fluid or ride more slowly, use an earlier refill. Station food and drink are not counted toward the fuel budget."
+  },
+  "profiles": [
+    {
+      "id": "tour-de-big-bear",
+      "title": "Tour de Big Bear — century",
+      "date": "August 7, 2027",
+      "distanceMiles": 100.1,
+      "ascentFeet": 8582,
+      "recommendation": "Plan two water-only stops: North Shore at mile 32.4, then Jenks Lake at mile 67.8. At 600 mL/hour, add a 150 mL water flask so you can reach North Shore without a third stop.",
+      "status": "Reference course: the organizer advertises 2027, but the linked route and aid hours remain historical. Confirm the final route and station access before riding.",
+      "scenarios": [
+        {
+          "label": "480 mL/hour total fluid",
+          "gear": "Two bottles + two 250 mL fuel flasks. Fuel supplies 180 mL/hour and plain water 300 mL/hour.",
+          "rows": [
+            {
+              "station": "Start",
+              "mile": 0,
+              "time": "0:00",
+              "waterMl": 650
+            },
+            {
+              "station": "North Shore",
+              "mile": 32.4,
+              "time": "1:49",
+              "waterMl": 750
+            },
+            {
+              "station": "Jenks Lake",
+              "mile": 67.8,
+              "time": "3:55",
+              "waterMl": 750
+            }
+          ],
+          "note": "Use the water bottle for these fills. The six-hour case finishes with about 120 mL plain water and 30 g carbohydrate remaining."
+        },
+        {
+          "label": "600 mL/hour total fluid",
+          "gear": "Add one 150 mL plain-water flask. Fuel supplies 180 mL/hour and plain water 420 mL/hour.",
+          "rows": [
+            {
+              "station": "Start",
+              "mile": 0,
+              "time": "0:00",
+              "waterMl": 900
+            },
+            {
+              "station": "North Shore",
+              "mile": 32.4,
+              "time": "1:49",
+              "waterMl": 1000
+            },
+            {
+              "station": "Jenks Lake",
+              "mile": 67.8,
+              "time": "3:55",
+              "waterMl": 1000
+            }
+          ],
+          "note": "Start with 750 mL in the water bottle plus 150 mL in the small flask. At each stop, carry 750 mL in the water bottle plus 250 mL in an emptied fuel flask."
+        }
+      ],
+      "stations": [
+        {
+          "name": "Snow Valley",
+          "mile": 18.1,
+          "role": "Early fallback; normally skip"
+        },
+        {
+          "name": "North Shore",
+          "mile": 32.4,
+          "role": "Planned refill"
+        },
+        {
+          "name": "BBARWA",
+          "mile": 42.9,
+          "role": "Intermediate fallback"
+        },
+        {
+          "name": "Onyx One, outbound",
+          "mile": 53.3,
+          "role": "Intermediate fallback"
+        },
+        {
+          "name": "South Fork, outbound",
+          "mile": 59.4,
+          "role": "Hours depend on arrival; normally skip"
+        },
+        {
+          "name": "Jenks Lake",
+          "mile": 67.8,
+          "role": "Planned refill"
+        },
+        {
+          "name": "South Fork, return",
+          "mile": 78.1,
+          "role": "Late fallback"
+        },
+        {
+          "name": "Onyx Two, return",
+          "mile": 84.7,
+          "role": "Late fallback"
+        }
+      ],
+      "alternatives": [
+        "At 480 mL/hour, one stop at Onyx One (mile 53.3) is feasible with two additional 150 mL water flasks: start with 1,025 mL water, refill to 950 mL. Its simplified advantage is about 16 seconds, while carrying roughly 0.4 kg more initial water and two additional flasks. The two-stop card is the balanced recommendation.",
+        "At 600 mL/hour with no extra water flask, use Snow Valley, North Shore and Jenks Lake: depart with 525 mL water, then refill to 450, 1,000 and 1,000 mL. This saves pocket space at the cost of a third stop.",
+        "At 750 mL/hour, a separately calculated candidate uses Snow Valley, BBARWA and Jenks Lake with one extra 150 mL water flask. Do not stretch the 600 mL/hour card."
+      ],
+      "fallback": "If the North Shore-to-Jenks leg will exceed about 2:06, reassess the remaining water at BBARWA or Onyx One before passing them. A missed Jenks station requires enough actual water to reach South Fork; fuel reserve alone is insufficient.",
+      "method": "Station subsets and zero to two extra 150 mL water flasks were compared at five, 5.5 and six hours. The simplified score uses 35 seconds per stop plus water/flask climbing work at an illustrative 200 W. Small score differences do not distinguish real-world winners; queues, group loss and weather can change the result.",
+      "sources": [
+        {
+          "label": "Organizer route",
+          "url": "https://tourdebigbear.com/road/"
+        },
+        {
+          "label": "Reference trace",
+          "url": "https://ridewithgps.com/routes/51004509"
+        },
+        {
+          "label": "Aid locations and hours",
+          "url": "https://tourdebigbear.com/aid/"
+        }
+      ]
+    },
+    {
+      "id": "tour-de-palm-springs",
+      "title": "Tour de Palm Springs — century",
+      "date": "February 6, 2027",
+      "distanceMiles": 99.2,
+      "ascentFeet": 2535,
+      "recommendation": "At 600 mL/hour, plan two water-only stops: Fire Station near mile 21.8 and Fantasy Springs near mile 44.9. Carry two additional 150 mL water flasks; after Fantasy Springs, the water bottle and emptied flasks carry 1,475 mL plain water to the finish.",
+      "status": "Current route checked December 12, 2026: 99.2 miles in the linked trace, despite the advertised 101-mile category. Station menus are published for 2027; opening hours are not yet confirmed. The supplied July GPX contains turn cues, so the December 8 route trace governs these distances.",
+      "scenarios": [
+        {
+          "label": "480 mL/hour — one-stop candidate",
+          "gear": "Two bottles + two fuel flasks + two 150 mL water flasks. The lower fluid rate must be personally appropriate.",
+          "rows": [
+            {
+              "station": "Start",
+              "mile": 0,
+              "time": "0:00",
+              "waterMl": 925
+            },
+            {
+              "station": "Fantasy Springs",
+              "mile": 44.9,
+              "time": "2:46",
+              "waterMl": 1050
+            }
+          ],
+          "note": "Start with 750 + 150 + 25 mL plain water. Both fuel flasks are empty before Fantasy Springs and can hold water. A two-stop, fewer-flask alternative is listed below."
+        },
+        {
+          "label": "600 mL/hour — two-stop candidate",
+          "gear": "Two bottles + two fuel flasks + two 150 mL water flasks. Carry the small water flasks empty until needed after Fantasy Springs.",
+          "rows": [
+            {
+              "station": "Start",
+              "mile": 0,
+              "time": "0:00",
+              "waterMl": 750
+            },
+            {
+              "station": "Fire Station",
+              "mile": 21.8,
+              "time": "1:28",
+              "waterMl": 700
+            },
+            {
+              "station": "Fantasy Springs",
+              "mile": 44.9,
+              "time": "2:46",
+              "waterMl": 1475
+            }
+          ],
+          "note": "At Fantasy Springs, distribute plain water as 750 + 250 + 250 + 150 + 75 mL. The final leg is about 3:14 in the six-hour case; keep CV Link and Lowes available as fallback refills."
+        }
+      ],
+      "stations": [
+        {
+          "name": "Fire Station, 72985 Dillon Road",
+          "mile": 21.8,
+          "role": "Confirmed menu location; first 600 mL/hour refill"
+        },
+        {
+          "name": "Fantasy Springs",
+          "mile": 44.9,
+          "role": "Planned refill; lunch optional"
+        },
+        {
+          "name": "CV Link / Airport Boulevard, return",
+          "mile": 69.6,
+          "role": "Water fallback"
+        },
+        {
+          "name": "Lowes",
+          "mile": 87.4,
+          "role": "Late water fallback; lunch optional"
+        }
+      ],
+      "alternatives": [
+        "At 480 mL/hour with only the two fuel flasks, stop at Fire Station and Fantasy Springs: carry 525 mL water initially, then refill to 475 and 1,050 mL. The one-stop option models about 27 seconds faster but needs two more small flasks and about 0.4 kg more initial water.",
+        "At 600 mL/hour with only the two fuel flasks, stop at Fire Station, Fantasy Springs and Lowes: carry 750 mL water initially, then refill to 700, 1,175 and 425 mL. Adding CV Link instead of Lowes reduces the long post-lunch carry; the model puts the two three-stop choices within about one second.",
+        "At 750 mL/hour, use Fire Station, Fantasy Springs and CV Link with both additional 150 mL water flasks: start with 1,000 mL water, then refill to 900, 950 and 1,200 mL. Wind or a longer elapsed time can require Lowes as well.",
+        "Fire Station + CV Link is another two-stop 600 mL/hour option: start with 750 mL water, refill to 1,250 and 875 mL. It avoids carrying 1,475 mL after Fantasy Springs; the simplified score is within two seconds of the recommendation."
+      ],
+      "fallback": "Desert wind can lengthen the final leg. At CV Link near mile 69.6, compare remaining water with 420 mL/hour times the credible time to finish, plus 105 mL reserve for the 600 mL/hour plan. Refill if the margin is inadequate; Lowes near mile 87.4 is the next confirmed fallback. Do not depend on the route's Sky Valley Community Center or Esperanza markers: they are absent from the current station menu. CV Link's outbound pass near mile 47.4 is not counted as a guaranteed service opportunity.",
+      "method": "The current route has much less climbing than Big Bear, so reducing stops matters more than carrying a little extra water. Confirmed menu stations were mapped to the full route trace; historical route labels were not used as exact miles. The same premix comparison model was used, with station opening hours left unknown. The two-stop 600 mL/hour card scores about 30 seconds ahead of the fewer-flask three-stop card before unmodeled queues, rolling resistance, wind and group effects.",
+      "sources": [
+        {
+          "label": "Current route trace",
+          "url": "https://ridewithgps.com/routes/55924459"
+        },
+        {
+          "label": "2027 route information",
+          "url": "https://tourdepalmsprings.com/routes2/"
+        },
+        {
+          "label": "2027 SAG locations and menus",
+          "url": "https://tourdepalmsprings.com/sag-stops/"
+        },
+        {
+          "label": "Fire Station address",
+          "url": "https://rvcfire.org/resources/fire-stations"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+// Independent read-only module. Update the embedded profile data to add a ride.
+(()=>{
+ 'use strict';
+ const host=document.getElementById('ride-profiles-list');
+ const selector=document.getElementById('ride-profile-select');
+ const data=JSON.parse(document.getElementById('ride-profiles-data').textContent);
+ const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const paragraph=(value,cls='')=>`<p${cls?` class="${cls}"`:''}>${escape(value)}</p>`;
+ const table=rows=>`<div class="table-wrap"><table class="data rp-table"><thead><tr><th>Depart from</th><th>Mile</th><th>Ride time</th><th>Plain water</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${escape(row.station)}</td><td>${Number(row.mile).toFixed(1)}</td><td>${escape(row.time)}</td><td>${Number(row.waterMl).toLocaleString('en-US')} mL</td></tr>`).join('')}</tbody></table></div>`;
+ const stationTable=stations=>`<div class="table-wrap"><table class="data rp-table"><thead><tr><th>Station</th><th>Approx. mile</th><th>Role</th></tr></thead><tbody>${stations.map(s=>`<tr><td>${escape(s.name)}</td><td>${Number(s.mile).toFixed(1)}</td><td>${escape(s.role)}</td></tr>`).join('')}</tbody></table></div>`;
+ for(const profile of data.profiles){
+  const option=document.createElement('option');option.value=profile.id;option.textContent=profile.title;selector.append(option);
+  const card=document.createElement('article');card.className='card rp-card';card.id=`ride-profile-${profile.id}`;
+  card.dataset.ride=profile.id;
+  const titleId=`ride-profile-title-${profile.id}`;card.setAttribute('aria-labelledby',titleId);
+  card.innerHTML=`<header><h3 id="${escape(titleId)}">${escape(profile.title)}</h3><span class="chip">${escape(profile.date)}</span></header><p class="rp-meta">${Number(profile.distanceMiles).toFixed(1)} miles · ${Number(profile.ascentFeet).toLocaleString('en-US')} ft ascent · checked ${escape(data.checkedDate)}</p>${paragraph(profile.recommendation,'rp-recommendation')}${paragraph(profile.status,'help')}<div class="rp-common">${paragraph(data.common.assumptions,'help')}${paragraph(data.common.fuel)}${paragraph(data.common.delivery)}</div><div class="rp-scenarios">${profile.scenarios.map(s=>`<section class="rp-scenario"><h4>${escape(s.label)}</h4>${paragraph(s.gear,'help')}${table(s.rows)}${paragraph(s.note,'help')}</section>`).join('')}</div>${paragraph('Water amounts are total departure fills, not amounts to add. '+data.common.reserve,'help')}<details class="rp-details"><summary>Recipe, station options &amp; tradeoffs</summary><h4>Recipe and rehearsal</h4>${paragraph(data.common.recipe)}${paragraph(data.common.practice,'help')}<h4>Aid-station plan</h4>${stationTable(profile.stations)}<h4>Alternative setups</h4><ul>${profile.alternatives.map(a=>`<li>${escape(a)}</li>`).join('')}</ul><h4>When to add a stop</h4>${paragraph(profile.fallback)}<h4>How this was compared</h4>${paragraph(profile.method,'help')}</details><nav class="rp-sources" aria-label="${escape(profile.title)} sources">${profile.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.label)}</a>`).join('')}</nav>`;
+  host.append(card);
+ }
+ const showSelected=()=>{for(const card of host.children)card.hidden=card.dataset.ride!==selector.value;};
+ selector.addEventListener('change',showSelected);
+ showSelected();
+})();
+</script>
+
+<!-- ride-profiles:end --></body>
 </html>

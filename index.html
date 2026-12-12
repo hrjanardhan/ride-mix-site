@@ -29,7 +29,7 @@
 <aside class="sidebar" aria-label="Plan settings">
 <section class="card"><div class="section-head"><h2>Your ride</h2><span class="chip">Editable defaults</span></div><div class="fields">
 <div class="field full"><label for="optimization">Optimize for</label><select id="optimization" data-setting aria-describedby="optimization-help"><option value="fewest">Fewest flasks</option><option value="lightest">Lightest load</option><option value="dilute">Lower concentration</option><option value="simple">Simplest sip plan</option><option value="longest">Longest duration</option><option value="easy">Easiest handling</option></select><small id="optimization-help"></small></div>
-<div class="field full"><label for="profile">Bike profile</label><select id="profile" data-setting><option value="road">Road · two bottles + optional flasks</option><option value="mtb">MTB · water pack + fuel flasks</option></select></div>
+<div class="field full"><label for="profile">Bike profile</label><select id="profile" data-setting><option value="road">Road · two bottles + optional flasks</option><option value="mtb">MTB · water pack + fuel flasks</option><option value="gravel">Gravel · pack + two bottles + flasks</option></select></div>
 <div class="field"><label for="hours">Ride duration</label><div class="input-unit"><input id="hours" data-setting type="number" min="0.25" max="24" step="0.25"><span class="unit">hours</span></div></div>
 <div class="field"><label for="carbs">Carb target</label><div class="input-unit"><input id="carbs" data-setting type="number" min="0" max="300" step="1"><span class="unit">g/h</span></div></div>
 <div class="field full"><label for="fluid">Total fluid target · mix + plain water</label><div class="input-unit"><input id="fluid" data-setting type="number" min="50" max="2000" step="0.1"><span class="unit">mL/h</span></div><small>Your stated range: approximately 237–710 mL/h.</small></div>
@@ -49,7 +49,7 @@
 <div class="field"><label for="sodiumPerGram">Sodium in citrate</label><div class="input-unit"><input id="sodiumPerGram" data-setting type="number" min="1" max="1000" step="1"><span class="unit">mg/g</span></div></div>
 <div class="field full"><label for="mode">How to carry the fuel</label><select id="mode" data-setting><option value="premix">Carry the whole ride's mix</option><option value="powder">Mix for each refill interval + carry powder</option></select><small>Plain-water refills are allowed in both modes.</small></div>
 </div><details><summary>Ingredient labels & scale</summary><div class="fields"><div class="field"><label for="sugarPct">Sugar carbohydrate</label><div class="input-unit"><input id="sugarPct" data-setting type="number" min="1" max="100" step="0.1"><span class="unit">%</span></div></div><div class="field"><label for="maltoPct">Malto carbohydrate</label><div class="input-unit"><input id="maltoPct" data-setting type="number" min="1" max="100" step="0.1"><span class="unit">%</span></div></div><div class="field full"><label for="precision">Scale increment</label><select id="precision" data-setting><option value="0.01">0.01 g</option><option value="0.1">0.1 g</option><option value="1">1 g</option></select></div></div><p class="help">Drink carb accounting treats table sugar as half glucose and half fructose, with maltodextrin supplying glucose. Ratios below 1:1 need another ingredient.</p></details></section>
-<section class="card"><div class="section-head"><h2>What you can carry</h2></div><div class="fields"><div class="field road-field"><label for="waterBottle">Plain-water bottle</label><div class="input-unit"><input id="waterBottle" data-setting type="number" min="100" max="2000" step="50"><span class="unit">mL</span></div></div><div class="field road-field"><label for="fuelBottle">Fuel bottle</label><div class="input-unit"><input id="fuelBottle" data-setting type="number" min="100" max="2000" step="50"><span class="unit">mL</span></div></div><div class="field full mtb-field"><label for="pack">Water-pack capacity</label><div class="input-unit"><input id="pack" data-setting type="number" min="250" max="10000" step="250"><span class="unit">mL</span></div></div><div class="field"><label for="flask250">250 mL flasks</label><input id="flask250" data-setting type="number" min="0" max="8" step="1"></div><div class="field"><label for="flask150">150 mL flasks</label><input id="flask150" data-setting type="number" min="0" max="8" step="1"></div></div><p class="help">Road always carries both bottles. MTB carries fuel in flasks and plain water in the pack.</p><details><summary>Optional water reserve</summary><div class="field"><label for="reserve">Water left at refill / finish</label><div class="input-unit"><input id="reserve" data-setting type="number" min="0" max="10000" step="30"><span class="unit">mL</span></div><small>At 100 mL, the plan allows enough water to arrive at a refill or the finish with at least 100 mL left. Default 0. This does not change your hourly fluid intake.</small></div></details><details><summary>Optional food deductions</summary><p class="help">Enter your own carb estimates. All start at zero. Deductions are spread evenly across the ride and do not alter the drink's glucose:fructose ratio.</p><table class="food-table"><thead><tr><th>Food</th><th>Portions</th><th>Carbs g /<br>portion</th></tr></thead><tbody id="foods"></tbody></table></details><p class="help" id="storage-note">Settings save on this browser.</p></section>
+<section class="card"><div class="section-head"><h2>What you can carry</h2></div><div class="fields"><div class="field bottle-field"><label for="waterBottle">Plain-water bottle</label><div class="input-unit"><input id="waterBottle" data-setting type="number" min="100" max="2000" step="50"><span class="unit">mL</span></div></div><div class="field bottle-field"><label for="fuelBottle">Fuel bottle</label><div class="input-unit"><input id="fuelBottle" data-setting type="number" min="100" max="2000" step="50"><span class="unit">mL</span></div></div><div class="field full pack-field"><label for="pack">Water-pack capacity</label><div class="input-unit"><input id="pack" data-setting type="number" min="250" max="10000" step="250"><span class="unit">mL</span></div></div><div class="field"><label for="flask250">250 mL flasks</label><input id="flask250" data-setting type="number" min="0" max="8" step="1"></div><div class="field"><label for="flask150">150 mL flasks</label><input id="flask150" data-setting type="number" min="0" max="8" step="1"></div></div><p class="help" id="carry-help">Road always carries both bottles. MTB carries fuel in flasks and plain water in the pack.</p><details><summary>Optional water reserve</summary><div class="field"><label for="reserve">Water left at refill / finish</label><div class="input-unit"><input id="reserve" data-setting type="number" min="0" max="10000" step="30"><span class="unit">mL</span></div><small>At 100 mL, the plan allows enough water to arrive at a refill or the finish with at least 100 mL left. Default 0. This does not change your hourly fluid intake.</small></div></details><details><summary>Optional food deductions</summary><p class="help">Enter your own carb estimates. All start at zero. Deductions are spread evenly across the ride and do not alter the drink's glucose:fructose ratio.</p><table class="food-table"><thead><tr><th>Food</th><th>Portions</th><th>Carbs g /<br>portion</th></tr></thead><tbody id="foods"></tbody></table></details><p class="help" id="storage-note">Settings save on this browser.</p></section>
 </aside>
 <main id="results">
 <div class="screen-reader" id="status" role="status" aria-live="polite"></div>
@@ -136,9 +136,9 @@ function validate(c){
   if(!Number.isFinite(c.fluidTolerance)||c.fluidTolerance<0||c.fluidTolerance>25)errors.push({field:'fluidTolerance',message:'Fluid rounding tolerance must be between 0 and 25 percent.'});
  }
  const ref=reference(c);if(ref.error)errors.push(ref.error);
- for(const [k,[lo,hi,label]] of Object.entries(limits)){if(k==='ceiling'&&ref.error)continue;const value=k==='ceiling'?ref.concentration:c[k];if(!Number.isFinite(value)||value<lo||value>hi)errors.push({field:k,message:`${label} must be between ${lo} and ${hi}.`});}
+ for(const [k,[lo,hi,label]] of Object.entries(limits)){if(k==='ceiling'&&ref.error)continue;const value=k==='ceiling'?ref.concentration:c[k],name=c.profile==='gravel'&&k==='waterBottle'?'Fuel bottle 2':c.profile==='gravel'&&k==='fuelBottle'?'Fuel bottle 1':label;if(!Number.isFinite(value)||value<lo||value>hi)errors.push({field:k,message:`${name} must be between ${lo} and ${hi}.`});}
  for(const k of ['flask250','flask150'])if(Number.isFinite(c[k])&&!Number.isInteger(c[k]))errors.push({field:k,message:'Flask counts must be whole numbers.'});
- if(!['road','mtb'].includes(c.profile))errors.push({field:'profile',message:'Choose a road or MTB profile.'});
+ if(!['road','mtb','gravel'].includes(c.profile))errors.push({field:'profile',message:'Choose a Road, MTB, or Gravel profile.'});
  if(!['premix','powder'].includes(c.mode))errors.push({field:'mode',message:'Choose a fuel-carrying strategy.'});
  if(!['match','dilute'].includes(c.concentrationMode))errors.push({field:'concentrationMode',message:'Choose whether to match the concentration or allow more dilution.'});
  if(![.01,.1,1].includes(c.precision))errors.push({field:'precision',message:'Choose a supported scale increment.'});
@@ -157,9 +157,15 @@ function makeBatch(c,hours,start,volume,carbRate){
  const actualCarbs=sugarCarbs+maltoCarbs,actualSodium=citrate*c.sodiumPerGram;
  return {hours,start,volume,targetCarbs,sodiumTarget,sugar,malto,citrate,actualCarbs,actualSodium,glucose:sugarCarbs/2+maltoCarbs,fructose:sugarCarbs/2};
 }
+function inventory(c){
+ const fuel=c.profile==='mtb'?[]:[{name:c.profile==='gravel'?'Fuel bottle 1':'Fuel bottle',capacity:c.fuelBottle}];
+ if(c.profile==='gravel')fuel.push({name:'Fuel bottle 2',capacity:c.waterBottle});
+ const water={name:c.profile==='road'?'Plain-water bottle':'Water pack',capacity:c.profile==='road'?c.waterBottle:c.pack};
+ const empty=c.profile==='road'?c.waterBottleMass+c.fuelBottleMass:c.profile==='gravel'?c.packMass+c.fuelBottleMass+c.waterBottleMass:c.packMass;
+ return {fuel,water,empty,waterFlasks:c.profile!=='mtb'};
+}
 function containers(c,a,b){
- const list=[];
- if(c.profile==='road')list.push({name:'Fuel bottle',capacity:c.fuelBottle});
+ const list=[...inventory(c).fuel];
  for(let i=0;i<a;i++)list.push({name:`250 mL flask ${i+1}`,capacity:250});
  for(let i=0;i<b;i++)list.push({name:`150 mL flask ${i+1}`,capacity:150});
  return list;
@@ -195,8 +201,8 @@ function practicalWindows(c){
  return {phases,windows};
 }
 function packingOptions(c){
- const options=[];for(let a=0;a<=c.flask250;a++)for(let b=0;b<=c.flask150;b++)for(let wa=0;wa<=(c.profile==='road'?c.flask250-a:0);wa++)for(let wb=0;wb<=(c.profile==='road'?c.flask150-b:0);wb++){
-  const slots=containers(c,a,b),waterSlots=[{name:c.profile==='road'?'Plain-water bottle':'Water pack',capacity:c.profile==='road'?c.waterBottle:c.pack}];
+ const gear=inventory(c),options=[];for(let a=0;a<=c.flask250;a++)for(let b=0;b<=c.flask150;b++)for(let wa=0;wa<=(gear.waterFlasks?c.flask250-a:0);wa++)for(let wb=0;wb<=(gear.waterFlasks?c.flask150-b:0);wb++){
+  const slots=containers(c,a,b),waterSlots=[gear.water];
   for(let i=0;i<wa;i++)waterSlots.push({name:`250 mL water flask ${i+1}`,capacity:250});for(let i=0;i<wb;i++)waterSlots.push({name:`150 mL water flask ${i+1}`,capacity:150});
   options.push({a,b,waterA:wa,waterB:wb,slots,waterSlots,capacity:slots.reduce((s,x)=>s+x.capacity,0),waterCap:waterSlots.reduce((s,x)=>s+x.capacity,0),flasks:a+b+wa+wb,extraVolume:(a+wa)*250+(b+wb)*150});
  }
@@ -212,7 +218,7 @@ function countCandidates(min,max,ideal,windows,seeds=[]){
  return [...values].filter(n=>Number.isInteger(n)&&n>=min&&n<=max).sort((a,b)=>a-b);
 }
 function compareScores(a,b){for(let i=0;i<a.length;i++)if(Math.abs(a[i]-b[i])>EPS)return a[i]-b[i];return 0;}
-function emptyMass(c,o){return (c.profile==='road'?c.waterBottleMass+c.fuelBottleMass:c.packMass)+(o.a+o.waterA)*c.flask250Mass+(o.b+o.waterB)*c.flask150Mass;}
+function emptyMass(c,o){return inventory(c).empty+(o.a+o.waterA)*c.flask250Mass+(o.b+o.waterB)*c.flask150Mass;}
 function loadWater(c,capacity,needed){
  const base=c.profile==='road'&&c.waterFill==='full'?c.waterBottle:0;
  return Math.min(capacity,base+Math.ceil((Math.max(0,needed-base)-EPS)/c.sip)*c.sip);
@@ -308,7 +314,6 @@ function solvePractical(c){
  const batches=parts.map((p,i)=>makeBatch({...effective,fluid:best.batchFluid[i]*c.sip/p.hours},p.hours,p.start,best.batchFuel[i]*c.sip,carbRate));
  const actualCarbs=batches.reduce((s,b)=>s+b.actualCarbs,0),actualSodium=batches.reduce((s,b)=>s+b.actualSodium,0);
  const mixVolume=best.fuel*c.sip,totalFluid=best.total*c.sip,waterVolume=totalFluid-mixVolume,mixRate=mixVolume/c.hours,waterRate=waterVolume/c.hours;
- const baseWater=c.profile==='road'?c.waterBottle:c.pack;
  const waterLoad=(index)=>loadWater(c,choice.waterCap,best.phaseWater[index]*c.sip+c.reserve);
  const waterStart=waterLoad(0),stops=[];let previousLoad=waterStart;
  for(let i=1;i<phases.length;i++){const remaining=Math.max(0,previousLoad-best.phaseWater[i-1]*c.sip),fillTo=Math.max(remaining,waterLoad(i));stops.push({time:phases[i].start,fillTo,add:Math.max(0,fillTo-remaining),nextHours:phases[i].hours,nextWaterNeed:best.phaseWater[i]*c.sip,batch:c.mode==='powder'?batches[i]:null});previousLoad=fillTo;}
@@ -326,7 +331,7 @@ function solvePlan(input){
  if(c.practical)return solvePractical(c);
  const foodCarbs=c.foods.reduce((s,x)=>s+x.qty*x.carbs,0),targetRideCarbs=c.carbs*c.hours;
  const carbRate=Math.max(0,targetRideCarbs-foodCarbs)/c.hours;
- const segment=Math.min(c.refill,c.hours),baseWaterCap=c.profile==='road'?c.waterBottle:c.pack;
+ const segment=Math.min(c.refill,c.hours);
  const parts=[];
  if(c.mode==='premix')parts.push({hours:c.hours,start:0});
  else for(let start=0;start<c.hours-EPS;start+=segment)parts.push({hours:Math.min(segment,c.hours-start),start});
@@ -336,16 +341,11 @@ function solvePlan(input){
  const minMassRate=c.optimization==='lightest'?Math.max(...skeleton.map(b=>(b.sugar+b.malto+b.citrate)/(c.mixDensity*b.hours))):0;
  const match=c.concentrationMode==='match'&&skeleton.some(b=>b.actualCarbs>EPS);
  const candidates=[];
- for(let a=0;a<=c.flask250;a++)for(let b=0;b<=c.flask150;b++){
-  const slots=containers(c,a,b),capacity=slots.reduce((s,x)=>s+x.capacity,0);
+ for(const option of packingOptions(c)){
+  const {capacity,waterCap}=option;
   const defaultRate=match?minFuelRate:Math.min(c.fluid,capacity/longest);
-  for(let wa=0;wa<=(c.profile==='road'?c.flask250-a:0);wa++)for(let wb=0;wb<=(c.profile==='road'?c.flask150-b:0);wb++){
-   const waterCap=baseWaterCap+wa*250+wb*150,waterSlots=[{name:c.profile==='road'?'Plain-water bottle':'Water pack',capacity:baseWaterCap}];
-   for(let i=0;i<wa;i++)waterSlots.push({name:`250 mL water flask ${i+1}`,capacity:250});
-   for(let i=0;i<wb;i++)waterSlots.push({name:`150 mL water flask ${i+1}`,capacity:150});
-   const rate=c.optimization==='lightest'&&!match?Math.max(minFuelRate,minMassRate,c.fluid-(waterCap-c.reserve)/segment):defaultRate;
-   candidates.push({a,b,waterA:wa,waterB:wb,slots,waterSlots,capacity,waterCap,rate,flasks:a+b+wa+wb,extraVolume:(a+wa)*250+(b+wb)*150,feasible:rate+EPS>=minFuelRate&&rate<=c.fluid+EPS&&rate*longest<=capacity+EPS&&(c.fluid-rate)*segment+c.reserve<=waterCap+EPS});
-  }
+  const rate=c.optimization==='lightest'&&!match?Math.max(minFuelRate,minMassRate,c.fluid-(waterCap-c.reserve)/segment):defaultRate;
+  candidates.push({...option,rate,feasible:rate+EPS>=minFuelRate&&rate<=c.fluid+EPS&&rate*longest<=capacity+EPS&&(c.fluid-rate)*segment+c.reserve<=waterCap+EPS});
  }
  const massRejected=c.optimization==='lightest'&&candidates.some(o=>o.feasible&&skeleton.some(b=>o.rate*b.hours*c.mixDensity+EPS<b.sugar+b.malto+b.citrate));
  const feasible=candidates.filter(x=>x.feasible&&(c.optimization!=='lightest'||skeleton.every(b=>x.rate*b.hours*c.mixDensity+EPS>=b.sugar+b.malto+b.citrate))).sort((a,b)=>a.flasks-b.flasks||a.extraVolume-b.extraVolume||b.rate-a.rate);
@@ -397,7 +397,7 @@ function decorate(p){
 function findDuration(c,current){
  if(validate(c).length)return null;
  let upper=24;
- if(c.mode==='premix'&&c.carbs>EPS){const capacity=(c.profile==='road'?c.fuelBottle:0)+c.flask250*250+c.flask150*150,food=c.foods.reduce((s,x)=>s+x.qty*x.carbs,0);upper=Math.min(24,(capacity*reference(c).concentration/100+food+c.precision)/c.carbs);}
+ if(c.mode==='premix'&&c.carbs>EPS){const capacity=containers(c,c.flask250,c.flask150).reduce((s,x)=>s+x.capacity,0),food=c.foods.reduce((s,x)=>s+x.qty*x.carbs,0);upper=Math.min(24,(capacity*reference(c).concentration/100+food+c.precision)/c.carbs);}
  const hours=[];for(let h=Math.floor((upper+EPS)*4)/4;h>=.25-EPS;h-=.25)hours.push(h);
  if(current?.ok)hours.push(c.hours);
  hours.sort((a,b)=>b-a);
@@ -457,7 +457,12 @@ function update(){
  renderReference(c);
  $('practical').textContent=`Practical sips: ${c.practical?'ON':'OFF'}`;$('practical').classList.toggle('primary',c.practical);$('practical-notice').hidden=!c.practical;$('practical-limits').hidden=!c.practical;
  $('plan-adjustments').hidden=!c.practical||!plan.ok;
- document.querySelectorAll('.road-field').forEach(el=>el.hidden=c.profile!=='road');document.querySelectorAll('.mtb-field').forEach(el=>el.hidden=c.profile!=='mtb');
+ document.querySelectorAll('.road-field').forEach(el=>el.hidden=c.profile!=='road');
+ document.querySelectorAll('.bottle-field').forEach(el=>el.hidden=c.profile==='mtb');document.querySelectorAll('.pack-field').forEach(el=>el.hidden=c.profile==='road');
+ const gravel=c.profile==='gravel';
+ document.querySelector('label[for=waterBottle]').textContent=gravel?'Fuel bottle 2':'Plain-water bottle';document.querySelector('label[for=fuelBottle]').textContent=gravel?'Fuel bottle 1':'Fuel bottle';
+ document.querySelector('label[for=waterBottleMass]').textContent=gravel?'Empty fuel bottle 2':'Empty water bottle';document.querySelector('label[for=fuelBottleMass]').textContent=gravel?'Empty fuel bottle 1':'Empty fuel bottle';
+ $('carry-help').textContent=gravel?'Gravel carries the plain-water pack and both fuel bottles, even when a bottle is empty. Optional flasks can hold fuel or plain water. The pack carries plain water only.':c.profile==='mtb'?'MTB carries fuel in flasks and plain water in the pack.':'Road always carries both bottles. Extra flasks can hold fuel or plain water.';
  $('sodium-hint').textContent=Number.isFinite(c.fluid)&&Number.isFinite(c.sodium)?`Requested fluid gives ${fmt(c.fluid*c.sodium/1000)} mg sodium/hour.${plan.ok&&c.practical?` Planned fluid gives ${fmt(plan.c.fluid*c.sodium/1000)} mg/hour.`:''} Plain water is included.`:'';
  document.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
  for(const error of plan.errors??[])if(error.field&&$(error.field))$(error.field).setAttribute('aria-invalid','true');
@@ -470,7 +475,7 @@ function update(){
  document.querySelectorAll('[data-repair]').forEach(button=>button.onclick=()=>applyChange(plan.repairs[Number(button.dataset.repair)].patch));
  $('export').disabled=!plan.ok;
  for(const id of ['packing-card','metrics','recipe-card','water-card','sip-card'])$(id).hidden=!plan.ok;
- $('stats').innerHTML=stat('Ride duration',fmt(c.hours),'h',c.profile==='mtb'?'MTB · water pack':'Road · two bottles')+stat('Ride carb target',fmt(c.carbs*c.hours),'g',`${fmt(c.carbs)} g/hour including entered food`)+stat('Sodium target',fmt(plan.ok?plan.sodiumTarget:c.sodium*c.fluid*c.hours/1000,0),'mg',`${fmt(c.sodium)} mg/L total fluid`)+stat(plan.ok&&c.practical?'Total fluid planned':'Total fluid target',fmt((plan.ok?plan.totalFluid:c.fluid*c.hours)/1000,2),'L',`${fmt(plan.ok?plan.c.fluid:c.fluid)} mL/hour${plan.ok&&c.practical?' planned':' · mix + water'}`);
+ $('stats').innerHTML=stat('Ride duration',fmt(c.hours),'h',c.profile==='gravel'?'Gravel · pack + two bottles':c.profile==='mtb'?'MTB · water pack':'Road · two bottles')+stat('Ride carb target',fmt(c.carbs*c.hours),'g',`${fmt(c.carbs)} g/hour including entered food`)+stat('Sodium target',fmt(plan.ok?plan.sodiumTarget:c.sodium*c.fluid*c.hours/1000,0),'mg',`${fmt(c.sodium)} mg/L total fluid`)+stat(plan.ok&&c.practical?'Total fluid planned':'Total fluid target',fmt((plan.ok?plan.totalFluid:c.fluid*c.hours)/1000,2),'L',`${fmt(plan.ok?plan.c.fluid:c.fluid)} mL/hour${plan.ok&&c.practical?' planned':' · mix + water'}`);
  $('concentration-bars').innerHTML=bar('SiS GO Isotonic',22/60*100,'')+bar(c.preset==='custom'?'Configured concentration':'Selected gel',c.ceiling,'chosen')+(plan.ok&&plan.mixVolume>0?bar('Planned drink',plan.actualCarbs/plan.mixVolume*100,'chosen'):'');
  renderPrePlan();renderGelEquivalents(plan,c);renderOptimization(plan,c);
  if(!plan.ok){$('status').textContent=plan.invalid?'Some settings need correction.':'No feasible container plan for these settings.';return;}
@@ -513,12 +518,12 @@ function renderGelEquivalents(p,c){
 }
 function renderPlan(p){
  const c=p.c,first=p.batches[0];
- $('packing-title').textContent=c.profile==='mtb'?'Water pack + fuel flasks':'Two bottles + assigned flasks';
+ $('packing-title').textContent=c.profile==='gravel'?'Water pack + two fuel bottles + flasks':c.profile==='mtb'?'Water pack + fuel flasks':'Two bottles + assigned flasks';
  $('flask-chip').textContent=`${p.choice.flasks} extra flask${p.choice.flasks===1?'':'s'}`;
  let offset=0;
  let waterOffset=0;
  $('packing').innerHTML=p.choice.waterSlots.map(slot=>{const fill=Math.min(slot.capacity,Math.max(0,p.waterStart-waterOffset));waterOffset+=fill;return `<div class="vessel water">${icon}<div><strong>${esc(slot.name)}</strong><div class="volume">${fmt(fill)} mL</div><small>${fmt(slot.capacity,0)} mL capacity · plain water</small></div></div>`;}).join('')+p.choice.slots.map(slot=>{const fill=Math.min(slot.capacity,Math.max(0,first.volume-offset));offset+=fill;return `<div class="vessel">${icon}<div><strong>${esc(slot.name)}</strong><div class="volume">${fmt(fill)} mL</div><small>${fmt(slot.capacity,0)} mL capacity · mixed fuel</small></div></div>`;}).join('');
- $('packing-note').textContent=`${fmt(first.volume)} mL mix + ${fmt(p.waterStart)} mL plain water at departure. ${c.mode==='premix'?'All ride fuel is mixed upfront.':`${p.batches.length-1} additional powder packet${p.batches.length===2?'':'s'} for water stops.`} ${p.practical?'Concentration is adjusted for whole sips within the reference maximum.':c.concentrationMode==='match'?'Matches the selected concentration as closely as scale rounding permits.':'Allows dilution below the selected concentration.'} Selection meets the refill gap, then minimizes extra flasks and their capacity.`;
+ $('packing-note').textContent=`${fmt(first.volume)} mL mix + ${fmt(p.waterStart)} mL plain water at departure. ${c.mode==='premix'?'All ride fuel is mixed upfront.':`${p.batches.length-1} additional powder packet${p.batches.length===2?'':'s'} for water stops.`} ${p.practical?'Concentration is adjusted for whole sips within the reference maximum.':c.concentrationMode==='match'?'Matches the selected concentration as closely as scale rounding permits.':'Allows dilution below the selected concentration.'} Selection meets the refill gap and uses the selected optimization preset.`;
  $('hourly-metrics').innerHTML=metric('Mixed fuel',p.mixRate,'mL/h')+metric('Accompanying plain water',p.waterRate,'mL/h')+metric('Drink carbohydrate',p.actualCarbs/c.hours,'g/h')+metric('Carbohydrate from entered food',p.foodCarbs/c.hours,'g/h')+metric('Sodium after scale rounding',p.actualSodium/c.hours,'mg/h');
  const fuelConc=p.mixVolume>0?p.actualCarbs/p.mixVolume*100:0,combinedConc=p.actualCarbs/p.totalFluid*100;
  if(p.practical)$('adjustment-values').innerHTML=`<div class="adjustment-values"><div><p class="help">Reference maximum → planned mix${p.batches.length>1?' average':''}</p><strong>${fmt(p.requested.ceiling)} → ${fmt(fuelConc)} g/100 mL</strong></div><div><p class="help">Requested → planned fluid</p><strong>${fmt(p.requested.fluid)} → ${fmt(p.c.fluid)} mL/h</strong><p class="help">${p.fluidAdjustmentPercent>=0?'+':''}${fmt(p.fluidAdjustmentPercent)}% adjustment, within your limits.</p></div></div><p class="help">Carb target ${fmt(p.requested.carbs)} g/h and glucose:fructose setting ${fmt(p.requested.ratio)}:1 are unchanged. Sodium is recalculated from planned fluid; the mixing sheet shows scale rounding.</p>`;
@@ -530,7 +535,7 @@ function renderPlan(p){
  }).join('');
  document.querySelectorAll('#recipes .batch').forEach((el,i)=>{const b=p.batches[i],note=document.createElement('p');note.className='batch-equivalents';note.textContent=`Batch carb equivalent: ${fmt(b.actualCarbs/25,2)} Maurten Gel 100 or ${fmt(b.actualCarbs/30,2)} Precision PF 30 gels.`;el.querySelector('.mix-instruction').after(note);});
  $('water-chip').textContent=`${fmt(p.waterVolume/1000,2)} L plain water over the ride`;
- $('water-plan').innerHTML=`<div class="timeline"><div class="time-tag">START</div><div><p>Carry <strong>${fmt(p.waterStart)} mL</strong> plain water ${c.profile==='road'?'across the bottle and any assigned water flasks':'in the water pack'}.</p><p class="help">First ${fmt(p.segment)} hours need ${fmt(p.practical?p.firstWaterNeed:p.waterRate*p.segment)} mL plain water${c.reserve?`, plus your ${fmt(c.reserve)} mL reserve`:''}. The mixed fuel supplies the remaining planned fluid.</p></div></div>`+p.stops.map(stop=>`<div class="timeline"><div class="time-tag">${time(stop.time*60).slice(0,-3)}</div><div><p>Refill to <strong>${fmt(stop.fillTo)} mL total plain water</strong> · add approximately ${fmt(stop.add)} mL.</p><p class="help">Covers the next ${fmt(stop.nextHours)} hours.${p.practical?` The windows need ${fmt(stop.nextWaterNeed)} mL plain water.`:''}${stop.batch?` Mix the next powder packet to ${fmt(stop.batch.volume)} mL final volume; this water is additional to the plain-water top-up.`:''}</p></div></div>`).join('')+(!p.stops.length?'<p class="help">No water stop is needed within the configured ride.</p>':'')+`<p class="help">Whole ride: ${fmt(p.mixVolume)} mL mixed fuel + ${fmt(p.waterVolume)} mL plain water = ${fmt(p.totalFluid)} mL total fluid. ${c.profile==='road'?'At stops, combine remaining plain water and fill the bottle first, followed by any water flasks. ':''}Refills are assumed available at the configured interval.</p>`;
+ $('water-plan').innerHTML=`<div class="timeline"><div class="time-tag">START</div><div><p>Carry <strong>${fmt(p.waterStart)} mL</strong> plain water ${c.profile==='road'?'across the bottle and any assigned water flasks':c.profile==='gravel'?'in the plain-water pack and any assigned water flasks':'in the water pack'}.</p><p class="help">First ${fmt(p.segment)} hours need ${fmt(p.practical?p.firstWaterNeed:p.waterRate*p.segment)} mL plain water${c.reserve?`, plus your ${fmt(c.reserve)} mL reserve`:''}. The mixed fuel supplies the remaining planned fluid.</p></div></div>`+p.stops.map(stop=>`<div class="timeline"><div class="time-tag">${time(stop.time*60).slice(0,-3)}</div><div><p>Refill to <strong>${fmt(stop.fillTo)} mL total plain water</strong> · add approximately ${fmt(stop.add)} mL.</p><p class="help">Covers the next ${fmt(stop.nextHours)} hours.${p.practical?` The windows need ${fmt(stop.nextWaterNeed)} mL plain water.`:''}${stop.batch?` Mix the next powder packet to ${fmt(stop.batch.volume)} mL final volume; this water is additional to the plain-water top-up.`:''}</p></div></div>`).join('')+(!p.stops.length?'<p class="help">No water stop is needed within the configured ride.</p>':'')+`<p class="help">Whole ride: ${fmt(p.mixVolume)} mL mixed fuel + ${fmt(p.waterVolume)} mL plain water = ${fmt(p.totalFluid)} mL total fluid. ${c.profile==='road'?'At stops, combine remaining plain water and fill the bottle first, followed by any water flasks. ':c.profile==='gravel'?'At stops, fill the plain-water pack first, followed by any water flasks; mix fuel separately in the bottles and fuel flasks. ':''}Refills are assumed available at the configured interval.</p>`;
  const selected=Number($('schedule-hour').value)||1;
  $('schedule-hour').innerHTML=Array.from({length:Math.ceil(c.hours)},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');$('schedule-hour').value=Math.min(selected,Math.ceil(c.hours));renderSchedule();
  $('rhythm-details').open=!p.practical||p.pattern.length!==1||p.intervals.some(b=>Math.abs(b.minutes-c.interval)>1e-6);
@@ -558,7 +563,7 @@ $('practical').onclick=()=>setPractical($('practical').getAttribute('aria-checke
 $('schedule-hour').addEventListener('change',renderSchedule);
 $('print').onclick=()=>window.print();
 $('reset').onclick=()=>initialize(RideMix.clean());
-$('export').onclick=()=>{if(!plan?.ok)return;const cell=s=>'"'+String(s).replace(/"/g,'""')+'"';const text='From,Until,Minutes,Fuel mL,Fuel sips,Water mL,Water sips,Carbohydrate g,Sodium mg,Batch,Practical mode,Requested fluid mL per hour,Planned fluid mL per hour,Reference carbs g per 100 mL,Planned carbs g per 100 mL,Optimization preset,Estimated peak mass g,Estimated departure mass g,Estimated average mass g,Strongest batch carbs g per 100 mL,Pattern windows,Longest checked duration h\r\n'+plan.intervals.map(e=>[time(e.startTime),time(e.time),e.minutes.toFixed(3),e.fuel.volume.toFixed(3),plan.practical?e.fuel.sips.toFixed(0):'',e.water.volume.toFixed(3),plan.practical?e.water.sips.toFixed(0):'',e.fuel.carbs.toFixed(4),e.fuel.sodium.toFixed(3),e.batch+1,plan.practical?'ON':'OFF',plan.requested.fluid.toFixed(3),plan.c.fluid.toFixed(3),plan.requested.ceiling.toFixed(4),(plan.mixVolume>0?plan.actualCarbs/plan.mixVolume*100:0).toFixed(4),plan.c.optimization,(plan.mass.inconsistent?'':plan.mass.peak.toFixed(3)),(plan.mass.inconsistent?'':plan.mass.departure.toFixed(3)),(plan.mass.inconsistent?'':plan.mass.average.toFixed(3)),plan.strength.max.toFixed(4),plan.practical?plan.patternPeriod:'',plan.duration?.hours??''].map(cell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='ride-mix-intervals.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('export').onclick=()=>{if(!plan?.ok)return;const cell=s=>'"'+String(s).replace(/"/g,'""')+'"';const text='From,Until,Minutes,Fuel mL,Fuel sips,Water mL,Water sips,Carbohydrate g,Sodium mg,Batch,Practical mode,Requested fluid mL per hour,Planned fluid mL per hour,Reference carbs g per 100 mL,Planned carbs g per 100 mL,Optimization preset,Estimated peak mass g,Estimated departure mass g,Estimated average mass g,Strongest batch carbs g per 100 mL,Pattern windows,Longest checked duration h,Bike profile,Fuel source,Water source,Fuel capacity mL,Plain-water capacity mL\r\n'+plan.intervals.map(e=>[time(e.startTime),time(e.time),e.minutes.toFixed(3),e.fuel.volume.toFixed(3),plan.practical?e.fuel.sips.toFixed(0):'',e.water.volume.toFixed(3),plan.practical?e.water.sips.toFixed(0):'',e.fuel.carbs.toFixed(4),e.fuel.sodium.toFixed(3),e.batch+1,plan.practical?'ON':'OFF',plan.requested.fluid.toFixed(3),plan.c.fluid.toFixed(3),plan.requested.ceiling.toFixed(4),(plan.mixVolume>0?plan.actualCarbs/plan.mixVolume*100:0).toFixed(4),plan.c.optimization,(plan.mass.inconsistent?'':plan.mass.peak.toFixed(3)),(plan.mass.inconsistent?'':plan.mass.departure.toFixed(3)),(plan.mass.inconsistent?'':plan.mass.average.toFixed(3)),plan.strength.max.toFixed(4),plan.practical?plan.patternPeriod:'',plan.duration?.hours??'',plan.c.profile,e.fuel.source,e.water.source,plan.choice.capacity,plan.waterCap].map(cell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='ride-mix-intervals.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('add-pre').onclick=()=>{if(pre.length>=12)return;pre.push({minutes:'',carbs:'',sodium:'',note:''});renderPreEditor();update();};
 $('pre-rows').addEventListener('input',event=>{const el=event.target;if(el.dataset.pre){pre[Number(el.closest('[data-row]').dataset.row)][el.dataset.pre]=el.value;update();}});
 $('pre-rows').addEventListener('click',event=>{const button=event.target.closest('[data-remove]');if(button){pre.splice(Number(button.dataset.remove),1);renderPreEditor();update();}});
